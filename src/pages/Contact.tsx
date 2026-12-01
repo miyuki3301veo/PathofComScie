@@ -1,4 +1,10 @@
-import { useState, FormEvent } from 'react';
+import { useState } from 'react';
+import type { FormEvent } from 'react';
+import emailLogo from '../assets/Images/EmailLogo.webp';
+import aisatLogo from '../assets/Images/AISATlogo.jpg';
+import locationLogo from '../assets/Images/LocationLogo.jpg';
+
+const contactEmail = 'joevpresjeanor10@gmail.com';
 
 interface FormData {
   name: string;
@@ -16,6 +22,21 @@ export default function Contact() {
   });
   const [errors, setErrors] = useState<Partial<FormData>>({});
   const [submitted, setSubmitted] = useState(false);
+  const [copyStatus, setCopyStatus] = useState<'idle' | 'copied' | 'error'>('idle');
+
+  const handleCopyEmail = async () => {
+    if (!navigator.clipboard?.writeText) {
+      setCopyStatus('error');
+      return;
+    }
+
+    try {
+      await navigator.clipboard.writeText(contactEmail);
+      setCopyStatus('copied');
+    } catch {
+      setCopyStatus('error');
+    }
+  };
 
   const validate = (): boolean => {
     const newErrors: Partial<FormData> = {};
@@ -68,23 +89,35 @@ export default function Contact() {
           </h2>
           <div className="space-y-6">
             <div className="flex items-start gap-4">
-              <div className="p-3 rounded-lg bg-brand-light/50 dark:bg-brand-DEFAULT/20 text-brand-DEFAULT dark:text-brand-light">
-                📧
+              <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-lg bg-white p-2">
+                <img src={emailLogo} alt="Email logo" className="h-full w-full object-contain" />
               </div>
               <div>
                 <p className="font-semibold text-slate-800 dark:text-slate-100">Email</p>
-                <a
-                  href="mailto:your.email@example.com"
-                  className="text-slate-600 dark:text-slate-400 hover:text-brand-DEFAULT dark:hover:text-brand-light transition-colors"
+                <button
+                  type="button"
+                  onClick={handleCopyEmail}
+                  aria-label={`Copy ${contactEmail}`}
+                  className="text-left text-slate-600 dark:text-slate-400 hover:text-brand-DEFAULT dark:hover:text-brand-light transition-colors"
                 >
-                  joevpresjeanor10@gmail.com
+                  {contactEmail}
+                </button>
+                <p className="text-sm text-slate-500 dark:text-slate-400" aria-live="polite">
+                  {copyStatus === 'copied' && 'Email copied to clipboard.'}
+                  {copyStatus === 'error' && 'Could not copy. Please select and copy the address.'}
+                </p>
+                <a
+                  href={`mailto:${contactEmail}`}
+                  className="mt-1 inline-block text-sm text-brand-DEFAULT hover:underline dark:text-brand-light"
+                >
+                  Email me
                 </a>
               </div>
             </div>
 
             <div className="flex items-start gap-4">
-              <div className="p-3 rounded-lg bg-brand-light/50 dark:bg-brand-DEFAULT/20 text-brand-DEFAULT dark:text-brand-light">
-                🎓
+              <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-lg bg-white p-1">
+                <img src={aisatLogo} alt="AISAT logo" className="h-full w-full object-contain" />
               </div>
               <div>
                 <p className="font-semibold text-slate-800 dark:text-slate-100">AISAT</p>
@@ -93,8 +126,8 @@ export default function Contact() {
             </div>
 
             <div className="flex items-start gap-4">
-              <div className="p-3 rounded-lg bg-brand-light/50 dark:bg-brand-DEFAULT/20 text-brand-DEFAULT dark:text-brand-light">
-                📍
+              <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-lg bg-white p-2">
+                <img src={locationLogo} alt="Location logo" className="h-full w-full object-contain" />
               </div>
               <div>
                 <p className="font-semibold text-slate-800 dark:text-slate-100">Imus, Cavite</p>
@@ -109,9 +142,9 @@ export default function Contact() {
           </h3>
           <div className="flex flex-wrap gap-3">
             {[
-              { label: 'GitHub', href: 'https://github.com/' },
-              { label: 'LinkedIn', href: 'https://linkedin.com/' },
-              { label: 'Facebook', href: 'https://facebook.com/' },
+              { label: 'GitHub', href: 'https://github.com/miyuki3301veo' },
+              { label: 'Instagram', href: 'https://instagram.com/jo3v.orddn/' },
+              { label: 'Facebook', href: 'https://facebook.com/joevpresjeanor.ordeniza.7' },
             ].map((social) => (
               <a
                 key={social.label}

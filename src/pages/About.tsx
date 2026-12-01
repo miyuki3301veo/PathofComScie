@@ -1,4 +1,5 @@
 import { Link } from 'react-router-dom';
+import profileImage from '../assets/Images/CSprofile.jpg';
 
 export default function About() {
   return (
@@ -17,14 +18,16 @@ export default function About() {
       <div className="bg-white dark:bg-slate-900 rounded-2xl p-8 shadow-sm border border-slate-200 dark:border-slate-800 mb-12">
         <div className="flex flex-col md:flex-row items-center gap-8">
           {/* Avatar / Photo */}
-          <div className="w-32 h-32 rounded-full bg-gradient-to-br from-brand-DEFAULT to-brand-dark flex items-center justify-center text-white text-4xl font-bold shrink-0">
-            CS
-          </div>
+          <img
+            src={profileImage}
+            alt="Joevpres Jeanor Ordeniza"
+            className="w-32 h-32 rounded-full object-cover shrink-0"
+          />
 
           {/* Bio */}
           <div className="text-center md:text-left">
             <h2 className="text-2xl font-bold text-slate-800 dark:text-slate-100 mb-2">
-              Hi, I'm a Computer Science Student 👋
+              Hi, My name is Joevpres Jeanor Ordeniza, a Computer Science Student 👋
             </h2>
             <p className="text-slate-600 dark:text-slate-400 mb-4 leading-relaxed">
               I'm currently pursuing my Bachelor of Science in Computer Science.
@@ -36,7 +39,7 @@ export default function About() {
             </p>
             <Link
               to="/contact"
-              className="inline-block bg-brand-DEFAULT hover:bg-brand-dark text-white font-medium px-6 py-2.5 rounded-lg transition-colors"
+              className="inline-block rounded-lg bg-brand-DEFAULT px-6 py-2.5 font-medium text-slate-950 transition-colors hover:bg-brand-light hover:text-brand-dark focus-visible:outline focus-visible:outline-2 focus-visible:outline-brand-DEFAULT dark:bg-brand-DEFAULT/20 dark:text-brand-light dark:hover:bg-brand-DEFAULT/40 dark:hover:text-white dark:focus-visible:outline-brand-light"
             >
               Get in Touch
             </Link>

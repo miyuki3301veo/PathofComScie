@@ -3,6 +3,8 @@ import { Link } from 'react-router-dom';
 
 export default function Navbar() {
   const [isDarkMode, setIsDarkMode] = useState(false);
+  const navLinkClasses =
+    'rounded-lg px-3 py-2 text-slate-700 transition-colors hover:bg-brand-light/50 hover:text-brand-DEFAULT focus-visible:outline focus-visible:outline-2 focus-visible:outline-brand-DEFAULT dark:text-slate-300 dark:hover:bg-brand-DEFAULT/20 dark:hover:text-brand-light dark:focus-visible:outline-brand-light';
 
   // Check local storage for theme preference on load
   useEffect(() => {
@@ -38,9 +40,9 @@ export default function Navbar() {
 
           {/* Links */}
           <div className="flex items-center space-x-4 sm:space-x-6">
-            <Link to="/" className="hover:text-brand-DEFAULT transition-colors">Home</Link>
-            <Link to="/about" className="hover:text-brand-DEFAULT transition-colors">About</Link>
-            <Link to="/contact" className="hover:text-brand-DEFAULT transition-colors">Contact</Link>
+            <Link to="/" className={navLinkClasses}>Home</Link>
+            <Link to="/about" className={navLinkClasses}>About</Link>
+            <Link to="/contact" className={navLinkClasses}>Contact</Link>
             
             {/* Theme Toggle Button */}
             <button 
