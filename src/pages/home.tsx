@@ -1,7 +1,16 @@
 import { useEffect, useRef, useState } from 'react';
 import { posts } from '../data/posts';
+import ViewSection, { type GalleryId } from '../data/viewsection';
 
-const journeyTimeline = [
+type JourneyMilestone = {
+  period: string;
+  title: string;
+  detail: string;
+  highlights: string[];
+  galleryId?: GalleryId;
+};
+
+const journeyTimeline: JourneyMilestone[] = [
   {
     period: '1st Year · 2023',
     title: 'Learning to think in code',
@@ -13,6 +22,7 @@ const journeyTimeline = [
     title: 'Exploring systems and hardware',
     detail: 'Studied algorithms, Visual Basic, PHP, and Linux, then moved from software into hardware assembly and visual design.',
     highlights: ['Algorithms', 'Linux', 'Hardware', 'Photoshop'],
+    galleryId: 'year-2',
   },
   {
     period: '3rd Year · 2025',
@@ -25,24 +35,28 @@ const journeyTimeline = [
     title: 'Bringing classroom learning into practice',
     detail: 'Began a 500-hour OJT at Melanars Lending Corporation while developing a thesis on heritage artifact monitoring.',
     highlights: ['500-hour OJT', 'Real-world systems', 'Thesis'],
+    galleryId: 'year-4',
   },
   {
     period: 'OJT Post 1 · August 2025',
     title: 'Welcome to the corporate world',
     detail: 'Learned about MLC’s infrastructure and business context, and adjusted to the pace and responsibilities of a professional environment.',
     highlights: ['MLC', 'Infrastructure', 'Business context'],
+    galleryId: 'ojt-1',
   },
   {
     period: 'OJT Post 2 · September 2025',
     title: 'Diving into networks and systems',
     detail: 'Built familiarity with network configuration using Omada and explored Nginx and Docker Desktop for system and deployment work.',
     highlights: ['Omada', 'Nginx', 'Docker'],
+    galleryId: 'ojt-2',
   },
   {
     period: 'OJT Post 3 · October 2025',
     title: 'Developing a backend API',
     detail: 'Contributed to a hardware monitoring API and learned to consider reliability, security, testing, and frontend integration.',
     highlights: ['Backend API', 'Hardware monitoring', 'Integration'],
+    galleryId: 'ojt-3',
   },
   {
     period: 'Final Year',
@@ -54,8 +68,38 @@ const journeyTimeline = [
 
 export default function Home() {
   const [selectedPostId, setSelectedPostId] = useState<string | null>(null);
+  const parallaxRef = useRef<HTMLDivElement>(null);
   const closeButtonRef = useRef<HTMLButtonElement>(null);
   const selectedPost = posts.find((post) => post.id === selectedPostId);
+
+  useEffect(() => {
+    const background = parallaxRef.current;
+    if (!background || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
+    let frameId: number | null = null;
+    const updateParallax = () => {
+      if (frameId !== null) cancelAnimationFrame(frameId);
+      frameId = requestAnimationFrame(() => {
+        const scrollY = window.scrollY;
+        background.style.setProperty('--home-parallax-sun-y', `${scrollY * -0.02}px`);
+        background.style.setProperty('--home-parallax-cloud-one-x', `${scrollY * 0.012}px`);
+        background.style.setProperty('--home-parallax-cloud-two-x', `${scrollY * -0.008}px`);
+        background.style.setProperty('--home-parallax-cloud-y', `${scrollY * -0.015}px`);
+        background.style.setProperty('--home-parallax-far-y', `${scrollY * -0.035}px`);
+        background.style.setProperty('--home-parallax-middle-y', `${scrollY * -0.07}px`);
+        background.style.setProperty('--home-parallax-near-y', `${scrollY * -0.11}px`);
+        frameId = null;
+      });
+    };
+
+    window.addEventListener('scroll', updateParallax, { passive: true });
+    updateParallax();
+
+    return () => {
+      window.removeEventListener('scroll', updateParallax);
+      if (frameId !== null) cancelAnimationFrame(frameId);
+    };
+  }, []);
 
   useEffect(() => {
     if (!selectedPost) return;
@@ -71,8 +115,14 @@ export default function Home() {
 
   return (
     <div className="relative">
-      <div className="home-parallax" aria-hidden="true">
-        <span className="home-parallax__sun" />
+      <div ref={parallaxRef} className="home-parallax" aria-hidden="true">
+        <span className="home-parallax__sun">
+          <span className="home-parallax__sun-disc" />
+        </span>
+        <span className="home-parallax__cloud home-parallax__cloud--one" />
+        <span className="home-parallax__cloud home-parallax__cloud--two" />
+        <span className="home-parallax__bird home-parallax__bird--one" />
+        <span className="home-parallax__bird home-parallax__bird--two" />
         <span className="home-parallax__ridge home-parallax__ridge--far" />
         <span className="home-parallax__ridge home-parallax__ridge--middle" />
         <span className="home-parallax__ridge home-parallax__ridge--near" />
@@ -170,6 +220,11 @@ export default function Home() {
                         </li>
                       ))}
                     </ul>
+                    {milestone.galleryId && (
+                      <div className={`mt-5 flex ${isRight ? 'md:justify-start' : 'md:justify-end'}`}>
+                        <ViewSection galleryId={milestone.galleryId} />
+                      </div>
+                    )}
                   </article>
                 </li>
               );
