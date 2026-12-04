@@ -60,10 +60,10 @@ export default function About() {
           </h2>
           <div className="space-y-4">
             {[
-              { year: '1st Year', desc: 'Foundations of programming, algorithms, and my first HTML/CSS project.' },
-              { year: '2nd Year', desc: 'Object-oriented programming, data structures, and database fundamentals.' },
-              { year: '3rd Year', desc: 'Software engineering, web development, and team-based capstone projects.' },
-              { year: '4th Year / OJT', desc: 'Internship experience, real-world codebases, and final reflection.' },
+              { year: '1st Year', desc: 'Python, Java, and C++; calculator, payroll, resume, and AISAT website projects.' },
+              { year: '2nd Year', desc: 'Visual Basic, algorithms, Linux, PHP, hardware assembly, and Photoshop.' },
+              { year: '3rd Year', desc: 'Internet fundamentals, Blender, an MS Access kiosk, VMware, and team web development.' },
+              { year: '4th Year / OJT', desc: 'A 500-hour placement covering business systems, networks, Docker, backend APIs, and my thesis.' },
             ].map((item, idx) => (
               <div
                 key={idx}

@@ -15,11 +15,13 @@ export const posts: Post[] = [
     category: 'Year 1',
     date: 'May 15, 2023',
     excerpt: 'From printing my first words to building a functional calculator, my freshman year was all about breaking the ice with code.',
-    content: `My first semester was a mix of excitement and intimidation. I started with Python, and I still remember the thrill of writing my very first "Hello World" program. It felt like magic that I could make the computer talk! Soon after, our teacher tasked us with creating a calculator program, which was my first real test of logic and problem-solving. 
-    
-    Transitioning to Java in the same semester was a challenge; learning AWT and frames to build a GUI felt like a massive leap. Creating a visual interface for our calculator project showed me that coding wasn't just about text on a screen—it was about user experience. 
-    
-    In my second semester, I dove into C++ and CSS, merging backend logic with front-end design to create a resume program and a functional payroll system that calculated employee time and activity. The final hurdle was creating a functional website for our school, AISAT, which was terrifying and exciting. Looking back, Year 1 was the foundation that taught me that every complex program starts with a single, simple line of code.`
+    content: `My first year was a mix of excitement and intimidation. I started with Python, and I still remember the thrill of writing my first "Hello World" program. It felt like magic to make the computer respond to my instructions. Soon after, I built a calculator. That project was my first real exercise in turning a problem into steps: receive input, perform the right operation, and show a useful result.
+
+    Moving to Java introduced a different way of thinking. Learning AWT and frames to build a graphical interface felt like a big leap from writing programs that only used text. I had to consider how someone would interact with the calculator, not just whether the calculation worked. It was an early lesson that a useful program needs both sound logic and a clear interface.
+
+    In the second semester, I worked with C++ and CSS. I created a resume program and a payroll system that calculated employee time and activity, then helped create a website for our school, AISAT. The payroll project connected programming logic to a practical task, while the website gave me a first look at combining structure and visual design.
+
+    Switching between Python, Java, and C++ was challenging because each language required me to adjust how I expressed a solution. I learned to be patient with unfamiliar syntax and to break a larger task into smaller steps. Year 1 gave me the confidence to keep experimenting, even when I did not know the answer right away.`
   },
 
   // --- YEAR 2 ---
@@ -29,11 +31,13 @@ export const posts: Post[] = [
     category: 'Year 2',
     date: 'May 15, 2024',
     excerpt: 'Moving beyond the basics meant tackling Visual Basic, understanding the hardware, and getting creative with Photoshop.',
-    content: `Sophomore year was about expanding my horizons beyond just writing code. First semester introduced me to Visual Basic, where I learned the syntax and variables to create a number generator and a sample interface. At the same time, diving into algorithms forced me to finally understand how arrays work under the hood. We also explored operating systems, where I got hands-on experience with Linux, Debian, and Ubuntu—which was frustrating at first but incredibly rewarding once I got the hang of the terminal. 
-    
-    My PHP classes taught me how to write functions and create flowcharts for tasks, bridging the gap between logic and implementation. The second semester was a complete shift; we moved from software to hardware, learning the history of computers and actually assembling hardware configurations. I even created a prototype motherboard with parts, which made me appreciate the physical machines running my code. 
-    
-    Finally, learning Photoshop taught me the value of design. Creating advertisements and images for various tasks reminded me that software needs to look good, not just work well.`
+    content: `My second year pushed me beyond introductory programming and into the systems around it. In Visual Basic, I practiced using variables and language syntax by creating a number generator and a sample interface. Studying algorithms also helped me understand how arrays organize information and why choosing a clear sequence of steps matters when solving a problem.
+
+    We explored operating systems, and I got hands-on experience with Linux, Debian, and Ubuntu. The terminal was frustrating at first because it was unfamiliar, but repeated practice made it easier to follow commands and understand how an operating system responds. PHP classes added another way to connect logic to implementation: I wrote functions and used flowcharts to plan tasks before coding them.
+
+    The second semester shifted from software toward hardware. We studied computer history and assembled hardware configurations. Building a prototype motherboard from parts made the components less abstract and helped me appreciate the physical systems that support the software I write.
+
+    Photoshop and design assignments rounded out the year. Creating advertisements and images showed me that presentation affects how people understand a project. My main lesson from Year 2 was that computing is not only about writing code: algorithms, operating systems, hardware, and visual design all shape the final experience.`
   },
 
   // --- YEAR 3 ---
@@ -43,9 +47,13 @@ export const posts: Post[] = [
     category: 'Year 3',
     date: 'May 15, 2025',
     excerpt: 'From building 3D monitors in Blender to developing a kiosk interface and installing Windows in VMware, this year was packed with technical exploration.',
-    content: `Junior year felt like I was finally becoming an engineer. The first semester started deep in theory with the history of the internet, IP addresses, MAC addresses, and how DNS actually works. I also picked up Blender for 3D modeling, which was a completely different beast; I created a 3D structure of a computer monitor, which taught me spatial thinking. We also created a kiosk order interface using Visual Basic in MS Access, which was my first taste of combining a database with a user interface. 
-    
-    The second semester was heavily focused on virtualization and web development. I learned to install operating systems inside VMware Workstation, and I even made a tutorial on how to do it—which forced me to truly master the subject. This semester was a turning point for my career: I cooperated in the development of a website as a frontend developer for our final project. This experience solidified my love for web development and gave me the confidence I needed for my upcoming OJT.`
+    content: `In Year 3, I started connecting computer science concepts to complete systems. We studied the history of the internet, IP addresses, MAC addresses, and DNS. These topics helped me understand that websites depend on networks and services working together, not just the code visible in a browser.
+
+    I also explored 3D modeling in Blender and created a 3D model of a computer monitor. Thinking about the object's shape and structure was very different from programming, and it challenged me to work visually. In another project, we built a kiosk-order interface using Visual Basic in MS Access. Connecting an interface with a database gave me a practical example of how information can move through an application.
+
+    Virtualization and web development shaped the second semester. I practiced installing operating systems in VMware Workstation and made a tutorial about the process. Preparing the tutorial made me revisit each step and explain it clearly, which showed me that understanding a task also means being able to communicate it.
+
+    For our final project, I worked as a frontend developer on a team website. Coordinating my work with the wider project was a new challenge, and it helped me see how individual parts contribute to a complete product. By the end of the year, I had a stronger interest in web development and felt more prepared for OJT.`
   },
 
   // --- YEAR 4 ---
@@ -55,25 +63,27 @@ export const posts: Post[] = [
     category: 'Year 4',
     date: 'September 14, 2026',
     excerpt: 'Embarking on my On-the-Job Training while facing real-world challenges, and culminating in my thesis project.',
-    content: `My fourth year began with a 500-hour On-the-Job Training at Melanars Lending Corporation (MLC), a micro-lending corporation undergoing a digital transformation into the IT industry.
+    content: `My fourth year brought together a 500-hour On-the-Job Training at Melanars Lending Corporation (MLC) and my thesis project. MLC is a micro-lending corporation undergoing a digital transformation into the IT industry. The OJT gave me a chance to apply what I had learned in school to real systems and work through three different parts of the experience.
 
-    OJT: Welcome to the Corporate World
+    OJT Post 1 — August 10, 2025: Welcome to the Corporate World
 
-    Walking into the office for the first time was intimidating; I was no longer just submitting projects for a grade—I was working on real systems used by real people. My 500-hour journey, which spanned from August 4 to November 13, began with an overview of their infrastructure. I quickly learned that working in a professional environment requires a different kind of discipline than school. I had to adapt to a faster pace and understand the specific business logic of a lending corporation before I could begin writing code.
+    Walking into the office for the first time was intimidating. I was no longer just submitting projects for a grade; I was learning about systems used in a real business. My training ran from August 4 to November 13 and began with an overview of the company's infrastructure. Before I could contribute code, I needed to understand the context in which the systems were used.
 
-    OJT: Diving into Networks and Systems
+    Adapting to a professional environment meant learning to work at a different pace and to take responsibility for understanding requirements. This first stage taught me that technical work starts with listening, observing, and learning how an organization operates.
 
-    A few weeks into my OJT, I was tasked with handling network and system configurations, which was completely outside of my comfort zone as a student. I learned how to manage network setups using Omada, which gave me a strong foundation in network infrastructure. But the real challenge came when I started working with Nginx and Docker Desktop.
+    OJT Post 2 — September 15, 2025: Diving into Networks and Systems
 
-    Docker was especially tricky; understanding containers felt like learning a new language. However, my supervisor guided me through the process, and I eventually understood how these tools streamline deployment and environment management. This phase of my OJT taught me that the IT industry is vast, and being a software engineer often means understanding the hardware and network layer that supports your software.
+    A few weeks into my OJT, I was tasked with network and system configurations, which was outside my comfort zone as a student. I learned to manage network setups using Omada and began working with Nginx and Docker Desktop. These responsibilities showed me the infrastructure that supports the applications people use.
 
-    OJT: Developing Backend APIs
+    Docker was especially challenging because containers introduced concepts that were new to me. With guidance from my supervisor, I learned how these tools help manage deployment environments. This part of the training taught me to ask questions when I reached an unfamiliar concept and to see software development as work that also depends on networks and systems.
 
-    The most significant project I worked on during my OJT was developing a backend API for a hardware monitoring system. This was the culmination of everything I had learned in Year 3 about web development and database management, now applied in a real-world setting.
+    OJT Post 3 — October 20, 2025: Developing Backend APIs
 
-    I had to ensure the API was efficient, secure, and reliable, as it was responsible for reporting on the health of the hardware. Integrating the API with the frontend systems and testing it thoroughly taught me more about software engineering than any textbook could. Seeing my code actively used in a corporate environment was the most rewarding experience of my college career, and it gave me a huge confidence boost in my technical skills.
+    The most significant project I worked on was a backend API for a hardware monitoring system. It brought together my earlier experience with web development and databases in a real-world project. The API was responsible for reporting hardware health, so I had to think about efficiency, security, and reliability rather than only whether an endpoint returned a result.
 
-    Alongside my OJT, I worked on my thesis: "Development of an AI-Based Prototype for Heritage Artifact Damage Progression Monitoring Using Computer Vision & RF Technology." This IoT-based system for heritage artifact monitoring required me to apply my knowledge of computer vision and RF technology, pushing me to keep learning in my final year.`
+    Integrating the API with frontend systems and testing it taught me to consider how one part of a system affects another. Seeing my code used in a corporate environment was rewarding and gave me confidence in my technical skills.
+
+    Alongside my OJT, I worked on my thesis, "Development of an AI-Based Prototype for Heritage Artifact Damage Progression Monitoring Using Computer Vision & RF Technology." This IoT-based project brought computer vision and RF technology into my final-year work. It also reminded me that a thesis is a long learning process: I needed to apply existing knowledge while continuing to study unfamiliar areas.`
   },
 
   // --- REFLECTION ---
@@ -83,10 +93,12 @@ export const posts: Post[] = [
     category: 'Reflection',
     date: 'November 15, 2025',
     excerpt: 'Looking back at my OJT and my thesis, I realize how far I have come since my first "Hello World."',
-    content: `Looking back at my 500 hours at MLC, I am incredibly grateful for the experience. It bridged the gap between the theoretical concepts I learned in school and the practical, real-world application of those skills. I went from writing simple scripts to building backend APIs and understanding network configurations, and I did it with the support of a team that treated me like a real colleague. 
-    
-    Alongside my OJT, I am also working on my thesis: "Development of an AI-Based Prototype for Heritage Artifact Damage Progression Monitoring Using Computer Vision & RF Technology." This IoT-based system for heritage artifact monitoring has required me to apply my knowledge of computer vision and RF technology, pushing me to learn new things even in my final year. 
-    
-    Through all the late nights debugging, the hardware assemblies, and the virtual machines, I have grown from a nervous freshman into a confident aspiring IT professional. The journey wasn't always easy, but every challenge was a stepping stone that prepared me for the industry. I am ready for what comes next.`
+    content: `Looking back at my years as a Computer Science student, I can see how each stage added a new layer to what I understood. Year 1 taught me to approach problems through code. Year 2 showed me the role of algorithms, operating systems, hardware, and design. Year 3 connected those ideas through networks, databases, virtualization, and team web development.
+
+    My 500 hours at MLC brought those lessons into a professional setting. Learning the company's context, working with network and deployment tools, and contributing to a backend API showed me that software engineering involves more than writing code. It takes patience, communication, testing, and an understanding of the people and systems that depend on the result.
+
+    My thesis on monitoring heritage artifact damage with computer vision and RF technology has pushed me to keep learning in my final year. Balancing that work with OJT has been demanding, but it has also helped me recognize how much I can learn when I stay curious and work through a challenge step by step.
+
+    I began this journey excited by a simple "Hello World." I am finishing it with a broader view of computer science, practical experience, and more confidence in my ability to contribute. I am grateful for the people who supported me and for the challenges that helped me grow, and I look forward to applying these lessons in the next stage of my career.`
   }
 ];

@@ -1,6 +1,57 @@
 import { useEffect, useRef, useState } from 'react';
 import { posts } from '../data/posts';
 
+const journeyTimeline = [
+  {
+    period: '1st Year · 2023',
+    title: 'Learning to think in code',
+    detail: 'Started with Python, then explored Java, C++, and CSS through a calculator, resume and payroll programs, and the AISAT website.',
+    highlights: ['Python', 'Java', 'C++', 'First website'],
+  },
+  {
+    period: '2nd Year · 2024',
+    title: 'Exploring systems and hardware',
+    detail: 'Studied algorithms, Visual Basic, PHP, and Linux, then moved from software into hardware assembly and visual design.',
+    highlights: ['Algorithms', 'Linux', 'Hardware', 'Photoshop'],
+  },
+  {
+    period: '3rd Year · 2025',
+    title: 'Connecting the web and its infrastructure',
+    detail: 'Worked with internet fundamentals, Blender, an MS Access kiosk, VMware, and a team website as a frontend developer.',
+    highlights: ['Networking', 'VMware', 'MS Access', 'Frontend'],
+  },
+  {
+    period: '4th Year · 2025–2026',
+    title: 'Bringing classroom learning into practice',
+    detail: 'Began a 500-hour OJT at Melanars Lending Corporation while developing a thesis on heritage artifact monitoring.',
+    highlights: ['500-hour OJT', 'Real-world systems', 'Thesis'],
+  },
+  {
+    period: 'OJT Post 1 · August 2025',
+    title: 'Welcome to the corporate world',
+    detail: 'Learned about MLC’s infrastructure and business context, and adjusted to the pace and responsibilities of a professional environment.',
+    highlights: ['MLC', 'Infrastructure', 'Business context'],
+  },
+  {
+    period: 'OJT Post 2 · September 2025',
+    title: 'Diving into networks and systems',
+    detail: 'Built familiarity with network configuration using Omada and explored Nginx and Docker Desktop for system and deployment work.',
+    highlights: ['Omada', 'Nginx', 'Docker'],
+  },
+  {
+    period: 'OJT Post 3 · October 2025',
+    title: 'Developing a backend API',
+    detail: 'Contributed to a hardware monitoring API and learned to consider reliability, security, testing, and frontend integration.',
+    highlights: ['Backend API', 'Hardware monitoring', 'Integration'],
+  },
+  {
+    period: 'Final Year',
+    title: 'Reflecting and looking ahead',
+    detail: 'Connected lessons from coursework, OJT, and thesis work, and grew more confident about contributing as an IT professional.',
+    highlights: ['Growth', 'Reflection', 'Next steps'],
+  },
+];
+
 export default function Home() {
   const [selectedPostId, setSelectedPostId] = useState<string | null>(null);
   const closeButtonRef = useRef<HTMLButtonElement>(null);
@@ -69,6 +120,62 @@ export default function Home() {
             </article>
           ))}
         </div>
+
+        <section id="journey-timeline" aria-labelledby="journey-timeline-title" className="mt-20 scroll-mt-24">
+          <div className="mb-12 text-center">
+            <p className="mb-2 text-sm font-semibold uppercase tracking-[0.2em] text-brand-DEFAULT dark:text-brand-light">
+              From classroom to career
+            </p>
+            <h2 id="journey-timeline-title" className="text-3xl font-extrabold text-slate-900 dark:text-white sm:text-4xl">
+              My Journey Timeline
+            </h2>
+            <p className="mx-auto mt-3 max-w-2xl text-slate-600 dark:text-slate-400">
+              Key milestones, projects, and lessons from my first year through OJT and beyond.
+            </p>
+          </div>
+
+          <ol className="relative space-y-8 before:absolute before:bottom-6 before:left-[15px] before:top-6 before:w-px before:bg-brand-DEFAULT/30 md:space-y-10 md:before:left-1/2">
+            {journeyTimeline.map((milestone, index) => {
+              const isRight = index % 2 === 1;
+
+              return (
+                <li key={milestone.period} className="relative pl-12 md:grid md:grid-cols-2 md:gap-10 md:pl-0">
+                  <span
+                    aria-hidden="true"
+                    className="absolute left-2 top-6 z-10 flex h-4 w-4 items-center justify-center rounded-full border-4 border-white bg-brand-DEFAULT shadow-[0_0_0_4px_rgba(14,165,233,0.18)] dark:border-slate-950 md:left-1/2 md:-translate-x-1/2"
+                  />
+                  <article
+                    className={`rounded-2xl border border-slate-200 bg-white p-5 shadow-sm transition-shadow hover:shadow-md dark:border-slate-800 dark:bg-slate-900 sm:p-6 ${
+                      isRight
+                        ? 'md:col-start-2 md:row-start-1 md:text-left'
+                        : 'md:col-start-1 md:text-right'
+                    }`}
+                  >
+                    <p className={`text-xs font-bold uppercase tracking-wider text-brand-DEFAULT dark:text-brand-light ${isRight ? 'md:text-left' : 'md:text-right'}`}>
+                      {milestone.period}
+                    </p>
+                    <h3 className="mt-2 text-xl font-bold text-slate-900 dark:text-white">
+                      {milestone.title}
+                    </h3>
+                    <p className="mt-2 leading-relaxed text-slate-600 dark:text-slate-400">
+                      {milestone.detail}
+                    </p>
+                    <ul className={`mt-4 flex flex-wrap gap-2 ${isRight ? 'md:justify-start' : 'md:justify-end'}`} aria-label="Milestone highlights">
+                      {milestone.highlights.map((highlight) => (
+                        <li
+                          key={highlight}
+                          className="rounded-full bg-brand-light/50 px-3 py-1 text-xs font-medium text-brand-DEFAULT dark:bg-brand-DEFAULT/20 dark:text-brand-light"
+                        >
+                          {highlight}
+                        </li>
+                      ))}
+                    </ul>
+                  </article>
+                </li>
+              );
+            })}
+          </ol>
+        </section>
 
         {selectedPost && (
           <div
