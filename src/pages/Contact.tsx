@@ -70,18 +70,25 @@ export default function Contact() {
     'w-full px-4 py-3 rounded-lg bg-white dark:bg-slate-800 border border-slate-300 dark:border-slate-700 text-slate-900 dark:text-slate-100 placeholder-slate-400 dark:placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-brand-DEFAULT focus:border-transparent transition';
 
   return (
-    <div className="max-w-5xl mx-auto px-4 py-12">
-      {/* Header */}
-      <section className="text-center mb-12">
+    <div className="relative">
+      <div className="contact-parallax" aria-hidden="true">
+        <span className="contact-parallax__grid" />
+        <span className="contact-parallax__orb contact-parallax__orb--blue" />
+        <span className="contact-parallax__orb contact-parallax__orb--violet" />
+      </div>
+
+      <div className="relative z-10 max-w-5xl mx-auto px-4 py-12">
+        {/* Header */}
+        <section className="text-center mb-12">
         <h1 className="text-4xl md:text-5xl font-extrabold mb-4 text-slate-900 dark:text-white">
           Get in <span className="text-brand-DEFAULT">Touch</span>
         </h1>
         <p className="text-lg text-slate-600 dark:text-slate-400 max-w-2xl mx-auto">
           Have a question, an opportunity, or just want to say hi? Drop me a message below.
         </p>
-      </section>
+        </section>
 
-      <div className="grid gap-8 md:grid-cols-2">
+        <div className="grid gap-8 md:grid-cols-2">
         {/* Contact Info */}
         <div className="bg-white dark:bg-slate-900 rounded-2xl p-8 shadow-sm border border-slate-200 dark:border-slate-800 h-fit">
           <h2 className="text-2xl font-bold text-slate-800 dark:text-slate-100 mb-6">
@@ -246,6 +253,7 @@ export default function Contact() {
               </button>
             </form>
           )}
+        </div>
         </div>
       </div>
     </div>

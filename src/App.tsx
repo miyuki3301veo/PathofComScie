@@ -7,9 +7,10 @@ import Contact from './pages/Contact';
 function App() {
   return (
     <Router>
-      <div className="min-h-screen flex flex-col">
+      <div className="relative isolate min-h-screen flex flex-col">
+        <div className="app-parallax" aria-hidden="true" />
         <Navbar />
-        <main className="flex-grow">
+        <main className="relative flex-grow">
           <Routes>
             <Route path="/" element={<Home />} />
             <Route path="/about" element={<About />} />

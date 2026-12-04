@@ -34,8 +34,10 @@ export default function Navbar() {
       <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex justify-between h-16 items-center">
           {/* Logo */}
-          <Link to="/" className="text-xl font-bold text-brand-DEFAULT dark:text-brand-light">
-            My CS Journey
+          <Link to="/" className="text-xl font-bold">
+            <span className="bg-gradient-to-r from-sky-300 to-blue-900 bg-clip-text text-transparent [-webkit-text-stroke:1px_#000000]">
+              daang-comscie
+            </span>
           </Link>
 
           {/* Links */}
