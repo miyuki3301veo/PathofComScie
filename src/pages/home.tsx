@@ -12,50 +12,50 @@ type JourneyMilestone = {
 
 const journeyTimeline: JourneyMilestone[] = [
   {
-    period: '1st Year · 2023',
+    period: '1st Year · 2023-2024',
     title: 'Learning to think in code',
     detail: 'Started with Python, then explored Java, C++, and CSS through a calculator, resume and payroll programs, and the AISAT website.',
     highlights: ['Python', 'Java', 'C++', 'First website'],
   },
   {
-    period: '2nd Year · 2024',
+    period: '2nd Year · 2024-2025',
     title: 'Exploring systems and hardware',
     detail: 'Studied algorithms, Visual Basic, PHP, and Linux, then moved from software into hardware assembly and visual design.',
     highlights: ['Algorithms', 'Linux', 'Hardware', 'Photoshop'],
     galleryId: 'year-2',
   },
   {
-    period: '3rd Year · 2025',
+    period: '3rd Year · 2025-2026',
     title: 'Connecting the web and its infrastructure',
-    detail: 'Worked with internet fundamentals, Blender, an MS Access kiosk, VMware, and a team website as a frontend developer.',
+    detail: 'Worked with internet fundamentals, Blender, an MS Access, VMware, and a team website as a frontend developer.',
     highlights: ['Networking', 'VMware', 'MS Access', 'Frontend'],
   },
   {
-    period: '4th Year · 2025–2026',
+    period: '4th Year · 2026-2027',
     title: 'Bringing classroom learning into practice',
     detail: 'Began a 500-hour OJT at Melanars Lending Corporation while developing a thesis on heritage artifact monitoring.',
-    highlights: ['500-hour OJT', 'Real-world systems', 'Thesis'],
+    highlights: ['500-hour OJT', 'Thesis'],
     galleryId: 'year-4',
   },
   {
-    period: 'OJT Post 1 · August 2025',
+    period: 'OJT Post 1 · August 2026',
     title: 'Welcome to the corporate world',
-    detail: 'Learned about MLC’s infrastructure and business context, and adjusted to the pace and responsibilities of a professional environment.',
-    highlights: ['MLC', 'Infrastructure', 'Business context'],
+    detail: 'Learned about Melanars Lending Corporation’s (MLC) infrastructure and business context, and adjusted to the pace and responsibilities of a professional environment.',
+    highlights: ['MLC', 'System Infrastructure', 'Business context'],
     galleryId: 'ojt-1',
   },
   {
-    period: 'OJT Post 2 · September 2025',
+    period: 'OJT Post 2 · September 2026',
     title: 'Diving into networks and systems',
     detail: 'Built familiarity with network configuration using Omada and explored Nginx and Docker Desktop for system and deployment work.',
     highlights: ['Omada', 'Nginx', 'Docker'],
     galleryId: 'ojt-2',
   },
   {
-    period: 'OJT Post 3 · October 2025',
+    period: 'OJT Post 3 · October 2026',
     title: 'Developing a backend API',
     detail: 'Contributed to a hardware monitoring API and learned to consider reliability, security, testing, and frontend integration.',
-    highlights: ['Backend API', 'Hardware monitoring', 'Integration'],
+    highlights: ['Backend API', 'Microservices Development', 'Integration'],
     galleryId: 'ojt-3',
   },
   {
@@ -85,9 +85,7 @@ export default function Home() {
         background.style.setProperty('--home-parallax-cloud-one-x', `${scrollY * 0.012}px`);
         background.style.setProperty('--home-parallax-cloud-two-x', `${scrollY * -0.008}px`);
         background.style.setProperty('--home-parallax-cloud-y', `${scrollY * -0.015}px`);
-        background.style.setProperty('--home-parallax-far-y', `${scrollY * -0.035}px`);
-        background.style.setProperty('--home-parallax-middle-y', `${scrollY * -0.07}px`);
-        background.style.setProperty('--home-parallax-near-y', `${scrollY * -0.11}px`);
+        background.style.setProperty('--home-parallax-bird-y', `${scrollY * -0.035}px`);
         frameId = null;
       });
     };

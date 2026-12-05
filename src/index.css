@@ -167,7 +167,7 @@
   position: absolute;
   width: 1.6rem;
   height: 0.8rem;
-  translate: 0 var(--home-parallax-far-y, 0px);
+  translate: 0 var(--home-parallax-bird-y, 0px);
 }
 
 .home-parallax__bird::before,
@@ -210,7 +210,6 @@
   position: absolute;
   left: -15%;
   width: 130%;
-  will-change: transform;
 }
 
 .home-parallax__ridge--far {
@@ -218,8 +217,6 @@
   height: 62vh;
   background: rgb(94 234 212 / 42%);
   clip-path: polygon(0 72%, 10% 55%, 17% 69%, 25% 44%, 34% 72%, 43% 48%, 52% 70%, 62% 40%, 73% 69%, 82% 45%, 91% 67%, 100% 52%, 100% 100%, 0 100%);
-  translate: 0 var(--home-parallax-far-y, 0px);
-  animation: home-parallax-far 36s ease-in-out infinite alternate;
 }
 
 .home-parallax__ridge--middle {
@@ -227,8 +224,6 @@
   height: 48vh;
   background: rgb(45 212 191 / 42%);
   clip-path: polygon(0 68%, 12% 60%, 21% 43%, 30% 67%, 39% 37%, 49% 66%, 59% 49%, 68% 72%, 78% 39%, 87% 65%, 96% 48%, 100% 62%, 100% 100%, 0 100%);
-  translate: 0 var(--home-parallax-middle-y, 0px);
-  animation: home-parallax-middle 25s ease-in-out infinite alternate-reverse;
 }
 
 .home-parallax__ridge--near {
@@ -236,31 +231,11 @@
   height: 38vh;
   background: rgb(13 148 136 / 36%);
   clip-path: polygon(0 53%, 12% 67%, 23% 45%, 35% 68%, 47% 49%, 60% 75%, 72% 54%, 84% 70%, 95% 47%, 100% 61%, 100% 100%, 0 100%);
-  translate: 0 var(--home-parallax-near-y, 0px);
-  animation: home-parallax-near 18s ease-in-out infinite alternate;
 }
 
 @keyframes home-parallax-sun {
   to {
     transform: translate3d(-4vw, 3vh, 0) scale(1.08);
-  }
-}
-
-@keyframes home-parallax-far {
-  to {
-    transform: translate3d(2vw, -1vh, 0);
-  }
-}
-
-@keyframes home-parallax-middle {
-  to {
-    transform: translate3d(-3vw, 1.5vh, 0);
-  }
-}
-
-@keyframes home-parallax-near {
-  to {
-    transform: translate3d(4vw, -1vh, 0);
   }
 }
 
@@ -309,10 +284,8 @@
     inset: 0;
   }
 
-  .home-parallax__sun,
-  .home-parallax__ridge {
+  .home-parallax__sun {
     animation: none;
-    will-change: auto;
   }
 }
 

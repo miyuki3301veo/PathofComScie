@@ -1,4 +1,14 @@
 import { useEffect, useRef, useState } from 'react';
+import { createPortal } from 'react-dom';
+import augustImage1 from '../assets/Images/Image_August_1.jpg';
+import augustImage2 from '../assets/Images/Image_August_2.jpg';
+import septemberImage1 from '../assets/Images/Image_September_1.jpg';
+import septemberImage2 from '../assets/Images/Image_September_2.jpg';
+import octoberImage1 from '../assets/Images/Image_October_1.jpg';
+import octoberImage2 from '../assets/Images/Image_October_2.jpg';
+import octoberImage3 from '../assets/Images/Image_October_3.jpg';
+import fourthYearThesis1 from '../assets/Images/4th_year_thesis_1.jpg';
+import fourthYearThesis2 from '../assets/Images/4th_year_thesis_2.jpg';
 import m5Ordeniza from '../assets/timelineimages/M5 - ORDENIZA.jpg';
 import gvM4Ordeniza from '../assets/timelineimages/GV - M4 - ORDENIZA (1).jpg';
 
@@ -35,48 +45,78 @@ const galleries: Record<GalleryId, Gallery> = {
   },
   'year-4': {
     title: 'Year 4 · OJT & Thesis',
-    images: [],
+    images: [
+      { src: fourthYearThesis1, alt: 'Fourth-year thesis image 1.' },
+      { src: fourthYearThesis2, alt: 'Fourth-year thesis image 2.' },
+    ],
   },
   'ojt-1': {
     title: 'OJT Post 1 · Welcome to the Corporate World',
-    images: [],
+    images: [
+      { src: augustImage1, alt: 'August OJT Post 1 photo 1.' },
+      { src: augustImage2, alt: 'August OJT Post 1 photo 2.' },
+    ],
   },
   'ojt-2': {
     title: 'OJT Post 2 · Networks and Systems',
-    images: [],
+    images: [
+      { src: septemberImage1, alt: 'September OJT Post 2 photo 1.' },
+      { src: septemberImage2, alt: 'September OJT Post 2 photo 2.' },
+    ],
   },
   'ojt-3': {
     title: 'OJT Post 3 · Backend API',
-    images: [],
+    images: [
+      { src: octoberImage1, alt: 'October OJT Post 3 photo 1.' },
+      { src: octoberImage2, alt: 'October OJT Post 3 photo 2.' },
+      { src: octoberImage3, alt: 'October OJT Post 3 photo 3.' },
+    ],
   },
 };
 
 export default function ViewSection({ galleryId }: { galleryId: GalleryId }) {
   const [isOpen, setIsOpen] = useState(false);
+  const [selectedImage, setSelectedImage] = useState<GalleryImage | null>(null);
   const triggerRef = useRef<HTMLButtonElement>(null);
   const closeButtonRef = useRef<HTMLButtonElement>(null);
+  const imageTriggerRef = useRef<HTMLButtonElement>(null);
+  const imageCloseButtonRef = useRef<HTMLButtonElement>(null);
   const gallery = galleries[galleryId];
   const titleId = `gallery-title-${galleryId}`;
 
   const closeGallery = () => {
     setIsOpen(false);
+    setSelectedImage(null);
+    imageTriggerRef.current = null;
     triggerRef.current?.focus();
   };
 
   useEffect(() => {
     if (!isOpen) return;
 
-    closeButtonRef.current?.focus();
+    if (selectedImage) {
+      imageCloseButtonRef.current?.focus();
+    } else if (imageTriggerRef.current) {
+      imageTriggerRef.current.focus();
+    } else {
+      closeButtonRef.current?.focus();
+    }
+
     const handleKeyDown = (event: KeyboardEvent) => {
       if (event.key === 'Escape') {
-        setIsOpen(false);
-        triggerRef.current?.focus();
+        if (selectedImage) {
+          setSelectedImage(null);
+        } else {
+          setIsOpen(false);
+          imageTriggerRef.current = null;
+          triggerRef.current?.focus();
+        }
       }
     };
 
     window.addEventListener('keydown', handleKeyDown);
     return () => window.removeEventListener('keydown', handleKeyDown);
-  }, [isOpen]);
+  }, [isOpen, selectedImage]);
 
   return (
     <>
@@ -128,7 +168,17 @@ export default function ViewSection({ galleryId }: { galleryId: GalleryId }) {
                     key={image.src}
                     className="overflow-hidden rounded-xl border border-slate-200 bg-slate-50 dark:border-slate-700 dark:bg-slate-800"
                   >
-                    <img src={image.src} alt={image.alt} className="max-h-96 w-full object-contain" />
+                    <button
+                      type="button"
+                      onClick={(event) => {
+                        imageTriggerRef.current = event.currentTarget;
+                        setSelectedImage(image);
+                      }}
+                      aria-label={`View full-size image: ${image.alt}`}
+                      className="block w-full cursor-zoom-in focus-visible:outline focus-visible:outline-2 focus-visible:outline-brand-DEFAULT"
+                    >
+                      <img src={image.src} alt={image.alt} className="max-h-96 w-full object-contain" />
+                    </button>
                     {image.caption && (
                       <figcaption className="p-3 text-sm text-slate-600 dark:text-slate-300">
                         {image.caption}
@@ -144,6 +194,38 @@ export default function ViewSection({ galleryId }: { galleryId: GalleryId }) {
             )}
           </section>
         </div>
+      )}
+
+      {isOpen && selectedImage && createPortal(
+        <div
+          className="fixed inset-0 z-[100] flex items-center justify-center bg-slate-950/95 p-4"
+          onClick={() => setSelectedImage(null)}
+        >
+          <section
+            role="dialog"
+            aria-modal="true"
+            aria-label={`Full-size preview: ${selectedImage.alt}`}
+            className="relative flex h-full w-full items-center justify-center"
+            onClick={(event) => event.stopPropagation()}
+          >
+            <button
+              ref={imageCloseButtonRef}
+              type="button"
+              onClick={() => setSelectedImage(null)}
+              aria-label="Close full-size image"
+              className="absolute right-0 top-0 z-10 inline-flex min-h-11 items-center gap-2 rounded-full border border-white/40 bg-slate-950/75 px-4 py-2 text-sm font-semibold text-white shadow-lg backdrop-blur transition-colors hover:bg-slate-800 focus-visible:outline focus-visible:outline-2 focus-visible:outline-white"
+            >
+              <span aria-hidden="true" className="text-xl leading-none">&times;</span>
+              <span>Exit</span>
+            </button>
+            <img
+              src={selectedImage.src}
+              alt={selectedImage.alt}
+              className="max-h-[calc(100vh-2rem)] max-w-[calc(100vw-2rem)] object-contain"
+            />
+          </section>
+        </div>,
+        document.body,
       )}
     </>
   );
