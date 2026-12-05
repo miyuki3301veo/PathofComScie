@@ -149,9 +149,9 @@ export default function Contact() {
           </h3>
           <div className="flex flex-wrap gap-3">
             {[
-              { label: 'GitHub', href: 'https://github.com/miyuki3301veo' },
-              { label: 'Instagram', href: 'https://instagram.com/jo3v.orddn/' },
               { label: 'Facebook', href: 'https://facebook.com/joevpresjeanor.ordeniza.7' },
+              { label: 'Github', href: 'https://github.com/miyuki3301veo' },
+              { label: 'Instagram', href: 'https://instagram.com/jo3v.orddn/' },
             ].map((social) => (
               <a
                 key={social.label}
