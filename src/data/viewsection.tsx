@@ -76,17 +76,19 @@ const galleries: Record<GalleryId, Gallery> = {
 
 export default function ViewSection({ galleryId }: { galleryId: GalleryId }) {
   const [isOpen, setIsOpen] = useState(false);
-  const [selectedImage, setSelectedImage] = useState<GalleryImage | null>(null);
+  const [selectedImageIndex, setSelectedImageIndex] = useState<number | null>(null);
   const triggerRef = useRef<HTMLButtonElement>(null);
   const closeButtonRef = useRef<HTMLButtonElement>(null);
   const imageTriggerRef = useRef<HTMLButtonElement>(null);
   const imageCloseButtonRef = useRef<HTMLButtonElement>(null);
   const gallery = galleries[galleryId];
+  const selectedImage = selectedImageIndex === null ? null : gallery.images[selectedImageIndex] ?? null;
+  const isImagePreviewOpen = selectedImage !== null;
   const titleId = `gallery-title-${galleryId}`;
 
   const closeGallery = () => {
     setIsOpen(false);
-    setSelectedImage(null);
+    setSelectedImageIndex(null);
     imageTriggerRef.current = null;
     triggerRef.current?.focus();
   };
@@ -94,7 +96,7 @@ export default function ViewSection({ galleryId }: { galleryId: GalleryId }) {
   useEffect(() => {
     if (!isOpen) return;
 
-    if (selectedImage) {
+    if (isImagePreviewOpen) {
       imageCloseButtonRef.current?.focus();
     } else if (imageTriggerRef.current) {
       imageTriggerRef.current.focus();
@@ -104,8 +106,8 @@ export default function ViewSection({ galleryId }: { galleryId: GalleryId }) {
 
     const handleKeyDown = (event: KeyboardEvent) => {
       if (event.key === 'Escape') {
-        if (selectedImage) {
-          setSelectedImage(null);
+        if (isImagePreviewOpen) {
+          setSelectedImageIndex(null);
         } else {
           setIsOpen(false);
           imageTriggerRef.current = null;
@@ -116,7 +118,7 @@ export default function ViewSection({ galleryId }: { galleryId: GalleryId }) {
 
     window.addEventListener('keydown', handleKeyDown);
     return () => window.removeEventListener('keydown', handleKeyDown);
-  }, [isOpen, selectedImage]);
+  }, [isOpen, isImagePreviewOpen]);
 
   return (
     <>
@@ -163,7 +165,7 @@ export default function ViewSection({ galleryId }: { galleryId: GalleryId }) {
 
             {gallery.images.length > 0 ? (
               <div className="grid gap-4 sm:grid-cols-2">
-                {gallery.images.map((image) => (
+                {gallery.images.map((image, index) => (
                   <figure
                     key={image.src}
                     className="overflow-hidden rounded-xl border border-slate-200 bg-slate-50 dark:border-slate-700 dark:bg-slate-800"
@@ -172,7 +174,7 @@ export default function ViewSection({ galleryId }: { galleryId: GalleryId }) {
                       type="button"
                       onClick={(event) => {
                         imageTriggerRef.current = event.currentTarget;
-                        setSelectedImage(image);
+                        setSelectedImageIndex(index);
                       }}
                       aria-label={`View full-size image: ${image.alt}`}
                       className="block w-full cursor-zoom-in focus-visible:outline focus-visible:outline-2 focus-visible:outline-brand-DEFAULT"
@@ -199,19 +201,19 @@ export default function ViewSection({ galleryId }: { galleryId: GalleryId }) {
       {isOpen && selectedImage && createPortal(
         <div
           className="fixed inset-0 z-[100] flex items-center justify-center bg-slate-950/95 p-4"
-          onClick={() => setSelectedImage(null)}
+          onClick={() => setSelectedImageIndex(null)}
         >
           <section
             role="dialog"
             aria-modal="true"
             aria-label={`Full-size preview: ${selectedImage.alt}`}
-            className="relative flex h-full w-full items-center justify-center"
+            className="relative flex h-full w-full flex-col items-center justify-center"
             onClick={(event) => event.stopPropagation()}
           >
             <button
               ref={imageCloseButtonRef}
               type="button"
-              onClick={() => setSelectedImage(null)}
+              onClick={() => setSelectedImageIndex(null)}
               aria-label="Close full-size image"
               className="absolute right-0 top-0 z-10 inline-flex min-h-11 items-center gap-2 rounded-full border border-white/40 bg-slate-950/75 px-4 py-2 text-sm font-semibold text-white shadow-lg backdrop-blur transition-colors hover:bg-slate-800 focus-visible:outline focus-visible:outline-2 focus-visible:outline-white"
             >
@@ -221,8 +223,31 @@ export default function ViewSection({ galleryId }: { galleryId: GalleryId }) {
             <img
               src={selectedImage.src}
               alt={selectedImage.alt}
-              className="max-h-[calc(100vh-2rem)] max-w-[calc(100vw-2rem)] object-contain"
+              className="max-h-[calc(100vh-8rem)] max-w-[calc(100vw-2rem)] object-contain"
             />
+            {gallery.images.length > 1 && selectedImageIndex !== null && (
+              <div className="mt-4 flex items-center gap-4">
+                <button
+                  type="button"
+                  onClick={() => setSelectedImageIndex((index) => index === null ? null : Math.max(0, index - 1))}
+                  disabled={selectedImageIndex === 0}
+                  className="min-h-11 min-w-20 rounded-full border border-white/40 bg-slate-950/75 px-4 py-2 text-sm font-semibold text-white transition-colors hover:bg-slate-800 disabled:cursor-not-allowed disabled:opacity-40"
+                >
+                  Prev
+                </button>
+                <span aria-live="polite" className="min-w-12 text-center text-sm font-medium text-white">
+                  {selectedImageIndex + 1} / {gallery.images.length}
+                </span>
+                <button
+                  type="button"
+                  onClick={() => setSelectedImageIndex((index) => index === null ? null : Math.min(gallery.images.length - 1, index + 1))}
+                  disabled={selectedImageIndex === gallery.images.length - 1}
+                  className="min-h-11 min-w-20 rounded-full border border-white/40 bg-slate-950/75 px-4 py-2 text-sm font-semibold text-white transition-colors hover:bg-slate-800 disabled:cursor-not-allowed disabled:opacity-40"
+                >
+                  Next
+                </button>
+              </div>
+            )}
           </section>
         </div>,
         document.body,
