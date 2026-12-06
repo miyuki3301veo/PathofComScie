@@ -102,14 +102,12 @@ export default function Home() {
         const scrollY = window.scrollY;
         background.style.setProperty('--parallax-far-y', `${scrollY * 0.12}px`);
         background.style.setProperty('--parallax-mid-y', `${scrollY * 0.22}px`);
-        background.style.setProperty('--parallax-near-y', `${scrollY * 0.34}px`);
         background.style.setProperty('--parallax-teal-x', `${pointerX * -28}px`);
         background.style.setProperty('--parallax-teal-y', `${pointerY * -22}px`);
         background.style.setProperty('--parallax-blue-x', `${pointerX * 38}px`);
         background.style.setProperty('--parallax-blue-y', `${pointerY * 30}px`);
         background.style.setProperty('--parallax-stars-x', `${pointerX * -14}px`);
         background.style.setProperty('--parallax-stars-y', `${pointerY * -10}px`);
-        background.style.setProperty('--parallax-mesh-x', `${pointerX * 20}px`);
         frameId = null;
       });
     };

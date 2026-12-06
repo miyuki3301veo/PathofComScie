@@ -686,8 +686,6 @@ body {
   overflow: visible;
   color: #0f9f93;
   opacity: 0.12;
-  transform: translate3d(var(--parallax-mesh-x, 0px), var(--parallax-near-y, 0px), 0);
-  will-change: transform;
 }
 
 .dark .home-parallax__glow {
