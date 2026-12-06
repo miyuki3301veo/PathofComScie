@@ -9,6 +9,9 @@ type JourneyMilestone = {
   highlights: string[];
   icon: string;
   galleryId?: GalleryId;
+  postId?: string;
+  storyLabel?: string;
+  storyExcerpt?: string;
 };
 
 const journeyTimeline: JourneyMilestone[] = [
@@ -18,6 +21,7 @@ const journeyTimeline: JourneyMilestone[] = [
     detail: 'Started with Python, then explored Java, C++, and CSS through a calculator, resume and payroll programs, and the AISAT website.',
     highlights: ['Python', 'Java', 'C++', 'First website'],
     icon: '</>',
+    postId: 'year-1',
   },
   {
     period: '2nd Year · 2024–2025',
@@ -26,6 +30,7 @@ const journeyTimeline: JourneyMilestone[] = [
     highlights: ['Algorithms', 'Linux', 'Hardware', 'Photoshop'],
     icon: '▦',
     galleryId: 'year-2',
+    postId: 'year-2',
   },
   {
     period: '3rd Year · 2025–2026',
@@ -33,6 +38,7 @@ const journeyTimeline: JourneyMilestone[] = [
     detail: 'Worked with internet fundamentals, Blender, MS Access, VMware, and a team website as a frontend developer.',
     highlights: ['Networking', 'VMware', 'MS Access', 'Frontend'],
     icon: '⌘',
+    postId: 'year-3',
   },
   {
     period: '4th Year · 2026–2027',
@@ -41,6 +47,7 @@ const journeyTimeline: JourneyMilestone[] = [
     highlights: ['500-hour OJT', 'Thesis'],
     icon: '✳',
     galleryId: 'year-4',
+    postId: 'year-4',
   },
   {
     period: 'OJT Post 1 · August 2026',
@@ -49,6 +56,9 @@ const journeyTimeline: JourneyMilestone[] = [
     highlights: ['MLC', 'System infrastructure', 'Business context'],
     icon: '↗',
     galleryId: 'ojt-1',
+    postId: 'year-4',
+    storyLabel: 'OJT journal · Post 1',
+    storyExcerpt: 'My training began with an overview of the company’s infrastructure; understanding that context came before contributing code.',
   },
   {
     period: 'OJT Post 2 · September 2026',
@@ -57,6 +67,9 @@ const journeyTimeline: JourneyMilestone[] = [
     highlights: ['Omada', 'Nginx', 'Docker'],
     icon: '⌘',
     galleryId: 'ojt-2',
+    postId: 'year-4',
+    storyLabel: 'OJT journal · Post 2',
+    storyExcerpt: 'Docker introduced unfamiliar container concepts, and guidance helped me understand how these tools support deployment.',
   },
   {
     period: 'OJT Post 3 · October 2026',
@@ -65,6 +78,9 @@ const journeyTimeline: JourneyMilestone[] = [
     highlights: ['Backend API', 'Microservices', 'Integration'],
     icon: '</>',
     galleryId: 'ojt-3',
+    postId: 'year-4',
+    storyLabel: 'OJT journal · Post 3',
+    storyExcerpt: 'Building a hardware-monitoring API taught me to think beyond endpoints about reliability, security, and integration.',
   },
   {
     period: 'Final reflection',
@@ -72,6 +88,7 @@ const journeyTimeline: JourneyMilestone[] = [
     detail: 'Connected lessons from coursework, OJT, and thesis work, and grew more confident about contributing as an IT professional.',
     highlights: ['Growth', 'Reflection', 'Next steps'],
     icon: '✦',
+    postId: 'reflection',
   },
 ];
 
@@ -188,44 +205,21 @@ export default function Home() {
           </div>
         </section>
 
-        <section id="journey-stories" aria-labelledby="journey-stories-title" className="home-stories mb-24 scroll-mt-24">
-          <div className="home-section-heading">
-            <div>
-              <p className="home-section-kicker">The journal</p>
-              <h2 id="journey-stories-title" className="home-section-title">Stories from each chapter</h2>
-            </div>
-            <p className="home-section-note">A few lessons from the road so far.</p>
-          </div>
-
-          <div className="home-story-grid">
-            {posts.map((post, index) => (
-              <article key={post.id} className={`home-story-card home-story-card--${index % 3}`}>
-                <div className="home-story-card__topline">
-                  <span className="home-story-card__category">{post.category}</span>
-                  <span className="home-story-card__date">{post.date}</span>
-                </div>
-                <h3>{post.title}</h3>
-                <p>{post.excerpt}</p>
-                <button type="button" className="home-text-link" onClick={() => setSelectedPostId(post.id)}>
-                  Read the story <span aria-hidden="true">→</span>
-                </button>
-              </article>
-            ))}
-          </div>
-        </section>
-
         <section id="journey-timeline" aria-labelledby="journey-timeline-title" className="home-timeline scroll-mt-24">
           <div className="home-section-heading home-section-heading--center">
             <p className="home-section-kicker">From classroom to career</p>
-            <h2 id="journey-timeline-title" className="home-section-title">The journey, year by year</h2>
+            <h2 id="journey-timeline-title" className="home-section-title">My Journey Timeline</h2>
             <p className="home-section-note">
-              Milestones, projects, and lessons from my first year through OJT and beyond.
+              Explore each chapter, read the full stories, and browse photos from the journey.
             </p>
           </div>
 
           <ol className="home-timeline__list">
             {journeyTimeline.map((milestone, index) => {
               const isRight = index % 2 === 1;
+              const relatedPost = milestone.postId
+                ? posts.find((post) => post.id === milestone.postId)
+                : undefined;
 
               return (
                 <li
@@ -233,21 +227,41 @@ export default function Home() {
                   className={`home-timeline__item ${isRight ? 'home-timeline__item--right' : 'home-timeline__item--left'}`}
                 >
                   <span className="home-timeline__node" aria-hidden="true" />
-                  <article className="home-milestone-card">
+                  <article
+                    id={relatedPost?.id === 'year-1' ? 'journey-stories' : undefined}
+                    className="home-milestone-card"
+                  >
                     <div className="home-milestone-card__topline">
                       <span className="home-milestone-card__period">{milestone.period}</span>
                       <span className="home-milestone-card__icon" aria-hidden="true">{milestone.icon}</span>
                     </div>
                     <h3>{milestone.title}</h3>
                     <p className="home-milestone-card__detail">{milestone.detail}</p>
+                    {relatedPost && (
+                      <div className="home-milestone-card__story">
+                        <p className="home-milestone-card__story-label">
+                          {milestone.storyLabel ?? `${relatedPost.category} journal · ${relatedPost.date}`}
+                        </p>
+                        <p>{milestone.storyExcerpt ?? relatedPost.excerpt}</p>
+                      </div>
+                    )}
                     <ul className="home-tags" aria-label="Milestone highlights">
                       {milestone.highlights.map((highlight) => (
                         <li key={highlight}>{highlight}</li>
                       ))}
                     </ul>
-                    {milestone.galleryId && (
+                    {(relatedPost || milestone.galleryId) && (
                       <div className="home-milestone-card__actions">
-                        <ViewSection galleryId={milestone.galleryId} />
+                        {relatedPost && (
+                          <button
+                            type="button"
+                            className="home-text-link"
+                            onClick={() => setSelectedPostId(relatedPost.id)}
+                          >
+                            Read full story <span aria-hidden="true">→</span>
+                          </button>
+                        )}
+                        {milestone.galleryId && <ViewSection galleryId={milestone.galleryId} />}
                       </div>
                     )}
                   </article>
