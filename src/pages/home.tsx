@@ -9,7 +9,6 @@ type JourneyMilestone = {
   highlights: string[];
   icon: string;
   galleryId?: GalleryId;
-  postId?: string;
 };
 
 const journeyTimeline: JourneyMilestone[] = [
@@ -19,7 +18,6 @@ const journeyTimeline: JourneyMilestone[] = [
     detail: 'Started with Python, then explored Java, C++, and CSS through a calculator, resume and payroll programs, and the AISAT website.',
     highlights: ['Python', 'Java', 'C++', 'First website'],
     icon: '</>',
-    postId: 'year-1',
   },
   {
     period: '2nd Year · 2024–2025',
@@ -28,7 +26,6 @@ const journeyTimeline: JourneyMilestone[] = [
     highlights: ['Algorithms', 'Linux', 'Hardware', 'Photoshop'],
     icon: '▦',
     galleryId: 'year-2',
-    postId: 'year-2',
   },
   {
     period: '3rd Year · 2025–2026',
@@ -36,7 +33,6 @@ const journeyTimeline: JourneyMilestone[] = [
     detail: 'Worked with internet fundamentals, Blender, MS Access, VMware, and a team website as a frontend developer.',
     highlights: ['Networking', 'VMware', 'MS Access', 'Frontend'],
     icon: '⌘',
-    postId: 'year-3',
   },
   {
     period: '4th Year · 2026–2027',
@@ -45,7 +41,6 @@ const journeyTimeline: JourneyMilestone[] = [
     highlights: ['500-hour OJT', 'Thesis'],
     icon: '✳',
     galleryId: 'year-4',
-    postId: 'year-4',
   },
   {
     period: 'OJT Post 1 · August 2026',
@@ -77,7 +72,6 @@ const journeyTimeline: JourneyMilestone[] = [
     detail: 'Connected lessons from coursework, OJT, and thesis work, and grew more confident about contributing as an IT professional.',
     highlights: ['Growth', 'Reflection', 'Next steps'],
     icon: '✦',
-    postId: 'reflection',
   },
 ];
 
@@ -232,9 +226,6 @@ export default function Home() {
           <ol className="home-timeline__list">
             {journeyTimeline.map((milestone, index) => {
               const isRight = index % 2 === 1;
-              const relatedPost = milestone.postId
-                ? posts.find((post) => post.id === milestone.postId)
-                : undefined;
 
               return (
                 <li
@@ -254,18 +245,11 @@ export default function Home() {
                         <li key={highlight}>{highlight}</li>
                       ))}
                     </ul>
-                    <div className="home-milestone-card__actions">
-                      {relatedPost && (
-                        <button
-                          type="button"
-                          className="home-text-link"
-                          onClick={() => setSelectedPostId(relatedPost.id)}
-                        >
-                          Read full post <span aria-hidden="true">→</span>
-                        </button>
-                      )}
-                      {milestone.galleryId && <ViewSection galleryId={milestone.galleryId} />}
-                    </div>
+                    {milestone.galleryId && (
+                      <div className="home-milestone-card__actions">
+                        <ViewSection galleryId={milestone.galleryId} />
+                      </div>
+                    )}
                   </article>
                 </li>
               );
