@@ -593,10 +593,9 @@ body {
 }
 
 .home-parallax {
-  position: absolute;
-  inset: 0 0 auto;
+  position: fixed;
+  inset: 4.25rem 0 0;
   z-index: 0;
-  min-height: 100%;
   overflow: hidden;
   pointer-events: none;
   background:
@@ -614,7 +613,9 @@ body {
   position: absolute;
   inset: 0;
   background-image: radial-gradient(rgb(100 116 139 / 35%) 1px, transparent 1px);
-  background-position: center 2rem;
+  background-position:
+    calc(50% + var(--parallax-stars-x, 0px))
+    calc(2rem + var(--parallax-far-y, 0px));
   background-size: 30px 30px;
   content: "";
   mask-image: linear-gradient(to bottom, black, transparent 58%);
@@ -633,12 +634,18 @@ body {
   border-radius: 50%;
   filter: blur(5rem);
   opacity: 0.24;
+  will-change: transform;
 }
 
 .home-parallax__glow--teal {
   top: 9rem;
   left: -20rem;
   background: #14b8a6;
+  transform: translate3d(
+    var(--parallax-teal-x, 0px),
+    calc(var(--parallax-far-y, 0px) + var(--parallax-teal-y, 0px)),
+    0
+  );
 }
 
 .home-parallax__glow--blue {
@@ -646,6 +653,41 @@ body {
   right: -24rem;
   background: #3b82f6;
   opacity: 0.15;
+  transform: translate3d(
+    var(--parallax-blue-x, 0px),
+    calc(var(--parallax-mid-y, 0px) + var(--parallax-blue-y, 0px)),
+    0
+  );
+}
+
+.home-parallax__stars {
+  position: absolute;
+  inset: 0;
+  background-image:
+    radial-gradient(circle at 23% 19%, rgb(45 212 191 / 75%) 0 2px, transparent 3px),
+    radial-gradient(circle at 77% 27%, rgb(56 189 248 / 70%) 0 2px, transparent 3px),
+    radial-gradient(circle at 87% 48%, rgb(148 163 184 / 65%) 0 1.5px, transparent 3px),
+    radial-gradient(circle at 14% 56%, rgb(148 163 184 / 55%) 0 1.5px, transparent 3px);
+  opacity: 0.55;
+  transform: translate3d(
+    var(--parallax-stars-x, 0px),
+    calc(var(--parallax-mid-y, 0px) + var(--parallax-stars-y, 0px)),
+    0
+  );
+  will-change: transform;
+}
+
+.home-parallax__mesh {
+  position: absolute;
+  bottom: 0;
+  left: -20%;
+  width: 140%;
+  height: min(72vh, 42rem);
+  overflow: visible;
+  color: #0f9f93;
+  opacity: 0.12;
+  transform: translate3d(var(--parallax-mesh-x, 0px), var(--parallax-near-y, 0px), 0);
+  will-change: transform;
 }
 
 .dark .home-parallax__glow {
@@ -654,6 +696,15 @@ body {
 
 .dark .home-parallax__glow--blue {
   opacity: 0.12;
+}
+
+.dark .home-parallax__stars {
+  opacity: 0.34;
+}
+
+.dark .home-parallax__mesh {
+  color: #2dd4bf;
+  opacity: 0.15;
 }
 
 .home-content {
