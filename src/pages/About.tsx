@@ -1,3 +1,4 @@
+import { useEffect, useRef } from 'react';
 import { Link } from 'react-router-dom';
 import profileImage from '../assets/Images/CSprofile.jpg';
 
@@ -34,11 +35,99 @@ const skills = [
 ];
 
 export default function About() {
+  const backgroundRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    const background = backgroundRef.current;
+    if (!background || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
+    let pointerX = 0;
+    let pointerY = 0;
+    let frameId: number | null = null;
+
+    const updateBackground = () => {
+      if (frameId !== null) return;
+
+      frameId = requestAnimationFrame(() => {
+        const scrollY = window.scrollY;
+        background.style.setProperty('--about-grid-y', `${scrollY * 0.06}px`);
+        background.style.setProperty('--about-code-x', `${pointerX * -18}px`);
+        background.style.setProperty('--about-code-y', `${scrollY * 0.12 + pointerY * -12}px`);
+        background.style.setProperty('--about-panel-x', `${pointerX * 24}px`);
+        background.style.setProperty('--about-panel-y', `${scrollY * 0.2 + pointerY * 14}px`);
+        background.style.setProperty('--about-circuit-x', `${pointerX * 14}px`);
+        background.style.setProperty('--about-circuit-y', `${scrollY * 0.28}px`);
+        background.style.setProperty('--about-glow-x', `${pointerX * -12}px`);
+        background.style.setProperty('--about-glow-y', `${scrollY * 0.08 + pointerY * -10}px`);
+        frameId = null;
+      });
+    };
+
+    const handlePointerMove = (event: PointerEvent) => {
+      if (event.pointerType === 'touch') return;
+      pointerX = (event.clientX / window.innerWidth - 0.5) * 2;
+      pointerY = (event.clientY / window.innerHeight - 0.5) * 2;
+      updateBackground();
+    };
+
+    const resetPointer = () => {
+      pointerX = 0;
+      pointerY = 0;
+      updateBackground();
+    };
+
+    window.addEventListener('scroll', updateBackground, { passive: true });
+    window.addEventListener('pointermove', handlePointerMove, { passive: true });
+    window.addEventListener('pointerleave', resetPointer);
+    updateBackground();
+
+    return () => {
+      window.removeEventListener('scroll', updateBackground);
+      window.removeEventListener('pointermove', handlePointerMove);
+      window.removeEventListener('pointerleave', resetPointer);
+      if (frameId !== null) cancelAnimationFrame(frameId);
+    };
+  }, []);
+
   return (
     <div className="about-page relative">
-      <div className="about-parallax" aria-hidden="true">
+      <div ref={backgroundRef} className="about-parallax" aria-hidden="true">
         <span className="about-parallax__contours" />
         <span className="about-parallax__glow" />
+        <pre className="about-parallax__code about-parallax__code--left">{`<main className="journey">
+  <h1>About me</h1>
+  <section>
+    <code>keep learning</code>
+  </section>
+</main>`}</pre>
+        <div className="about-parallax__window">
+          <div className="about-parallax__window-bar">
+            <span />
+            <span />
+            <span />
+          </div>
+          <div className="about-parallax__window-content">
+            <span />
+            <span />
+            <span />
+            <span />
+          </div>
+        </div>
+        <svg className="about-parallax__circuit" viewBox="0 0 1440 760" preserveAspectRatio="xMidYMax slice">
+          <g fill="none" stroke="currentColor" strokeWidth="1.5">
+            <path d="M650 760V630h110v-70h180v-92h120v-88h195" />
+            <path d="M790 760V680h165v-74h130v-96h170V390h185" />
+            <path d="M980 760v-56h100v-72h170v-95h190" />
+            <path d="M1060 760v-32h120v-70h160v-86h140" />
+          </g>
+          <g fill="currentColor">
+            <circle cx="760" cy="630" r="4" />
+            <circle cx="940" cy="468" r="4" />
+            <circle cx="1130" cy="510" r="4" />
+            <circle cx="1220" cy="632" r="4" />
+            <circle cx="1310" cy="562" r="4" />
+          </g>
+        </svg>
       </div>
 
       <div className="about-content relative z-10 mx-auto px-5 pb-24 pt-12 sm:px-8 sm:pt-16">

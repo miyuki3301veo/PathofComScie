@@ -1410,7 +1410,10 @@ body {
     linear-gradient(90deg, rgb(20 184 166 / 9%) 1px, transparent 1px),
     repeating-radial-gradient(ellipse at 78% 48%, transparent 0 42px, rgb(20 184 166 / 12%) 43px 44px, transparent 45px 70px);
   background-size: 64px 64px, 64px 64px, auto;
+  background-position: 0 var(--about-grid-y, 0px), 0 0, center;
   mask-image: radial-gradient(ellipse at center, black 5%, transparent 82%);
+  transform: translate3d(0, var(--about-grid-y, 0px), 0);
+  will-change: transform;
 }
 
 .dark .about-parallax__contours {
@@ -1427,6 +1430,103 @@ body {
   width: clamp(18rem, 42vw, 38rem);
   background: radial-gradient(circle, rgb(20 184 166 / 16%), transparent 70%);
   filter: blur(2rem);
+  animation: none;
+  transform: translate3d(var(--about-glow-x, 0px), var(--about-glow-y, 0px), 0);
+  will-change: transform;
+}
+
+.about-parallax__code {
+  position: absolute;
+  top: 13%;
+  left: 4%;
+  margin: 0;
+  color: #0f766e;
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: clamp(0.55rem, 0.8vw, 0.72rem);
+  line-height: 2;
+  opacity: 0.13;
+  transform: translate3d(var(--about-code-x, 0px), var(--about-code-y, 0px), 0);
+  white-space: pre;
+  will-change: transform;
+}
+
+.dark .about-parallax__code {
+  color: #67e8d0;
+  opacity: 0.18;
+}
+
+.about-parallax__window {
+  position: absolute;
+  top: 15%;
+  right: 4%;
+  width: clamp(14rem, 23vw, 21rem);
+  height: clamp(10rem, 20vh, 14rem);
+  border: 1px solid rgb(20 184 166 / 24%);
+  border-radius: 0.65rem;
+  background: linear-gradient(145deg, rgb(20 184 166 / 4%), rgb(56 189 248 / 2%));
+  opacity: 0.32;
+  transform: translate3d(var(--about-panel-x, 0px), var(--about-panel-y, 0px), 0);
+  will-change: transform;
+}
+
+.dark .about-parallax__window {
+  border-color: rgb(45 212 191 / 25%);
+  background: linear-gradient(145deg, rgb(20 184 166 / 6%), rgb(56 189 248 / 3%));
+  opacity: 0.5;
+}
+
+.about-parallax__window-bar {
+  display: flex;
+  height: 1.35rem;
+  align-items: center;
+  gap: 0.3rem;
+  padding: 0 0.5rem;
+  border-bottom: 1px solid rgb(20 184 166 / 20%);
+}
+
+.about-parallax__window-bar span {
+  width: 0.32rem;
+  height: 0.32rem;
+  border-radius: 50%;
+  background: #2dd4bf;
+  opacity: 0.55;
+}
+
+.about-parallax__window-content {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.55rem;
+  padding: 0.7rem;
+}
+
+.about-parallax__window-content span {
+  height: 2.8rem;
+  border: 1px solid rgb(20 184 166 / 17%);
+  border-radius: 0.25rem;
+  background: linear-gradient(145deg, rgb(56 189 248 / 5%), transparent);
+}
+
+.about-parallax__window-content span:first-child {
+  grid-column: 1 / -1;
+  height: 2.2rem;
+}
+
+.about-parallax__circuit {
+  position: absolute;
+  bottom: -5%;
+  left: -10%;
+  width: 120%;
+  height: 82%;
+  overflow: visible;
+  color: #0f9f93;
+  opacity: 0.13;
+  transform: translate3d(var(--about-circuit-x, 0px), var(--about-circuit-y, 0px), 0);
+  will-change: transform;
+}
+
+.dark .about-parallax__circuit {
+  color: #2dd4bf;
+  opacity: 0.19;
 }
 
 .about-content {
@@ -1810,12 +1910,35 @@ body {
     padding: 0.7rem;
     font-size: 0.77rem;
   }
+
+  .about-parallax__code {
+    top: 10%;
+    left: -1rem;
+    opacity: 0.08;
+  }
+
+  .about-parallax__window {
+    top: 14%;
+    right: -8rem;
+    opacity: 0.2;
+  }
+
+  .about-parallax__circuit {
+    left: -78%;
+    width: 190%;
+    height: 75%;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
   .about-parallax__contours,
-  .about-parallax__glow {
+  .about-parallax__glow,
+  .about-parallax__code,
+  .about-parallax__window,
+  .about-parallax__circuit {
     animation: none;
+    transform: none;
+    will-change: auto;
   }
 
   .about-button,
