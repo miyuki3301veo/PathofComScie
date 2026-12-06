@@ -2,6 +2,7 @@ export interface Post {
   id: string;
   title: string;
   category: 'Year 1' | 'Year 2' | 'Year 3' | 'Year 4' | 'OJT' | 'Reflection';
+  tabLabel?: string;
   date: string;
   excerpt: string;
   content: string;
@@ -63,27 +64,58 @@ export const posts: Post[] = [
     category: 'Year 4',
     date: 'September 14, 2026',
     excerpt: 'Embarking on my On-the-Job Training while facing real-world challenges, and culminating in my thesis project.',
-    content: `My fourth year brought together a 500-hour On-the-Job Training at Melanars Lending Corporation (MLC) and my thesis project. MLC is a micro-lending corporation undergoing a digital transformation into the IT industry. The OJT gave me a chance to apply what I had learned in school to real systems and work through three different parts of the experience.
+    content: `My fourth year brought together a 500-hour On-the-Job Training at Melanars Lending Corporation (MLC) and my thesis project. MLC is a micro-lending corporation undergoing a digital transformation into the IT industry. The placement gave me a chance to apply classroom learning in a professional setting and understand the business context behind the systems I was working with.
 
-    OJT Post 1 — August 10, 2025: Welcome to the Corporate World
+    Alongside my OJT, I worked on my thesis, "Development of an AI-Based Prototype for Heritage Artifact Damage Progression Monitoring Using Computer Vision & RF Technology." This IoT-based project brought computer vision and RF technology into my final-year work. It asked me to keep learning unfamiliar topics while connecting research, software, and a practical monitoring goal.
 
-    Walking into the office for the first time was intimidating. I was no longer just submitting projects for a grade; I was learning about systems used in a real business. My training ran from August 4 to November 13 and began with an overview of the company's infrastructure. Before I could contribute code, I needed to understand the context in which the systems were used.
+    Balancing the placement with thesis work made this year a demanding transition from coursework to professional practice. Both experiences reminded me that progress depends on patience, curiosity, and being willing to learn the context before deciding how to contribute.`
+  },
 
-    Adapting to a professional environment meant learning to work at a different pace and to take responsibility for understanding requirements. This first stage taught me that technical work starts with listening, observing, and learning how an organization operates.
+  // --- OJT POSTS ---
+  {
+    id: 'ojt-1',
+    title: 'OJT Post 1: Welcome to the Corporate World',
+    category: 'OJT',
+    tabLabel: 'OJT Post 1',
+    date: 'August 10, 2025',
+    excerpt: 'My first days at MLC were about understanding its infrastructure, business context, and the responsibilities of a professional environment.',
+    content: `Walking into the office for the first time was intimidating. I was no longer just submitting projects for a grade; I was learning about systems used in a real business. My training ran from August 4 to November 13 and began with an overview of Melanars Lending Corporation's (MLC) infrastructure. Before I could contribute code, I needed to understand the context in which the systems were used.
 
-    OJT Post 2 — September 15, 2025: Diving into Networks and Systems
+    That first look at the company's setup helped me see why technical work has to start with context. The systems were connected to the needs of a micro-lending business, so understanding how the organization operated mattered as much as learning which tools were in place. I had to pay attention, listen, and build a picture of the environment before deciding where my skills could be useful.
 
-    A few weeks into my OJT, I was tasked with network and system configurations, which was outside my comfort zone as a student. I learned to manage network setups using Omada and began working with Nginx and Docker Desktop. These responsibilities showed me the infrastructure that supports the applications people use.
+    Adapting to a professional environment also meant adjusting to a different pace and taking responsibility for understanding expectations. A classroom project often begins with a defined assignment; workplace tasks require you to learn why the task matters and how it fits into existing work. That shift encouraged me to ask questions and observe how people approached real requirements.
 
-    Docker was especially challenging because containers introduced concepts that were new to me. With guidance from my supervisor, I learned how these tools help manage deployment environments. This part of the training taught me to ask questions when I reached an unfamiliar concept and to see software development as work that also depends on networks and systems.
+    This first stage gave me a more grounded view of the corporate world. It taught me that contributing well does not always begin with writing code. Sometimes the most useful first step is learning how the organization works, understanding the systems people rely on, and being open to guidance.`
+  },
+  {
+    id: 'ojt-2',
+    title: 'OJT Post 2: Hardware Setup and Network Support',
+    category: 'OJT',
+    tabLabel: 'OJT Post 2',
+    date: 'September 15, 2025',
+    excerpt: 'In September, I assembled computer parts, configured hardware, repaired system units for other interns, and helped fix LAN and internet connections.',
+    content: `In September, my OJT gave me hands-on experience with the computer hardware and network connections people depend on every day. I worked on assembling computer parts and configuring hardware, learning how the pieces come together to make a working system. It was a practical change from focusing mainly on software and gave me a better appreciation for careful, methodical setup.
 
-    OJT Post 3 — October 20, 2025: Developing Backend APIs
+    I also helped fix system units so other interns could use them. Getting those computers ready meant paying attention to the hardware and making sure each unit was usable for the people who needed it. Knowing that another intern would rely on the machines made the work feel concrete: a properly prepared computer could help someone else continue their own tasks.
 
-    The most significant project I worked on was a backend API for a hardware monitoring system. It brought together my earlier experience with web development and databases in a real-world project. The API was responsible for reporting hardware health, so I had to think about efficiency, security, and reliability rather than only whether an endpoint returned a result.
+    Network support was another part of the month. I worked on fixing LAN cables and internet connection issues, which showed me how connectivity problems can interrupt everyday work. Tracing a problem through the physical connection helped me understand that reliable access depends not only on software, but also on the cables and equipment linking computers to the network.
 
-    Integrating the API with frontend systems and testing it taught me to consider how one part of a system affects another. Seeing my code used in a corporate environment was rewarding and gave me confidence in my technical skills.
+    These tasks broadened my view of IT support. Assembling components, preparing system units for other interns, and helping restore network access gave me practical experience with the equipment and connections behind a working computer setup. I learned that steady, careful troubleshooting can make a real difference to the people depending on that setup.`
+  },
+  {
+    id: 'ojt-3',
+    title: 'OJT Post 3: Developing Backend APIs',
+    category: 'OJT',
+    tabLabel: 'OJT Post 3',
+    date: 'October 20, 2025',
+    excerpt: 'Contributing to a hardware-monitoring API taught me to consider reliability, security, testing, and frontend integration.',
+    content: `The most significant project I worked on was a backend API for a hardware monitoring system. It brought together my earlier experience with web development and databases in a real-world project. The API was responsible for reporting hardware health, so I had to think about efficiency, security, and reliability rather than only whether an endpoint returned a result.
 
-    Alongside my OJT, I worked on my thesis, "Development of an AI-Based Prototype for Heritage Artifact Damage Progression Monitoring Using Computer Vision & RF Technology." This IoT-based project brought computer vision and RF technology into my final-year work. It also reminded me that a thesis is a long learning process: I needed to apply existing knowledge while continuing to study unfamiliar areas.`
+    Working on a monitoring API made the purpose of backend code feel tangible. The information it returned had to be useful to the rest of the system, not just technically available. That meant considering how the API's behavior could affect the frontend and the people relying on the monitoring information.
+
+    Testing and integrating the API with frontend systems taught me to look beyond one isolated piece of code. A change that works on its own still needs to fit the surrounding application. I became more aware of how important it is to check assumptions, consider failure cases, and think about how other parts of a system will use the data.
+
+    Seeing my code used in a corporate environment was rewarding and gave me confidence in my technical skills. This project also changed how I define a successful implementation: it needs to work, but it should also be dependable, secure, and understandable in the context of the larger system.`
   },
 
   // --- REFLECTION ---

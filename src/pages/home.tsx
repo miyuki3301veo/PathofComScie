@@ -10,8 +10,6 @@ type JourneyMilestone = {
   icon: string;
   galleryId?: GalleryId;
   postId?: string;
-  storyLabel?: string;
-  storyExcerpt?: string;
 };
 
 const journeyTimeline: JourneyMilestone[] = [
@@ -56,20 +54,16 @@ const journeyTimeline: JourneyMilestone[] = [
     highlights: ['MLC', 'System infrastructure', 'Business context'],
     icon: '↗',
     galleryId: 'ojt-1',
-    postId: 'year-4',
-    storyLabel: 'OJT journal · Post 1',
-    storyExcerpt: 'My training began with an overview of the company’s infrastructure; understanding that context came before contributing code.',
+    postId: 'ojt-1',
   },
   {
     period: 'OJT Post 2 · September 2026',
-    title: 'Diving into networks and systems',
-    detail: 'Built familiarity with network configuration using Omada and explored Nginx and Docker Desktop for system and deployment work.',
-    highlights: ['Omada', 'Nginx', 'Docker'],
+    title: 'Preparing computers for the team',
+    detail: 'Assembled computer parts, configured hardware, repaired system units for other interns, and helped fix LAN and internet connections.',
+    highlights: ['Hardware setup', 'System unit repairs', 'LAN and internet'],
     icon: '⌘',
     galleryId: 'ojt-2',
-    postId: 'year-4',
-    storyLabel: 'OJT journal · Post 2',
-    storyExcerpt: 'Docker introduced unfamiliar container concepts, and guidance helped me understand how these tools support deployment.',
+    postId: 'ojt-2',
   },
   {
     period: 'OJT Post 3 · October 2026',
@@ -78,9 +72,7 @@ const journeyTimeline: JourneyMilestone[] = [
     highlights: ['Backend API', 'Microservices', 'Integration'],
     icon: '</>',
     galleryId: 'ojt-3',
-    postId: 'year-4',
-    storyLabel: 'OJT journal · Post 3',
-    storyExcerpt: 'Building a hardware-monitoring API taught me to think beyond endpoints about reliability, security, and integration.',
+    postId: 'ojt-3',
   },
   {
     period: 'Final reflection',
@@ -240,9 +232,9 @@ export default function Home() {
                     {relatedPost && (
                       <div className="home-milestone-card__story">
                         <p className="home-milestone-card__story-label">
-                          {milestone.storyLabel ?? `${relatedPost.category} journal · ${relatedPost.date}`}
+                          {relatedPost.category} journal · {relatedPost.date}
                         </p>
-                        <p>{milestone.storyExcerpt ?? relatedPost.excerpt}</p>
+                        <p>{relatedPost.excerpt}</p>
                       </div>
                     )}
                     <ul className="home-tags" aria-label="Milestone highlights">
@@ -307,7 +299,7 @@ export default function Home() {
                     aria-controls="post-modal-panel"
                     onClick={() => setSelectedPostId(post.id)}
                   >
-                    {post.category}
+                    {post.tabLabel ?? post.category}
                   </button>
                 ))}
               </div>
