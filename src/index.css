@@ -496,10 +496,10 @@ body {
   color: #e2e8f0;
 }
 
-.site-nav__brand-mark {
-  color: #0f9f93;
-  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-  font-size: 1rem;
+.site-nav__brand-icon {
+  width: 4.0rem;
+  height: 4.0rem;
+  object-fit: contain;
 }
 
 .site-nav__links {
@@ -885,6 +885,11 @@ body {
 
 .home-section-heading > .home-section-note {
   margin: 0 0 0.25rem;
+}
+
+.home-timeline .home-section-heading--center > .home-section-note {
+  margin: 0.55rem auto 0;
+  text-align: center;
 }
 
 .home-milestone-card__topline {

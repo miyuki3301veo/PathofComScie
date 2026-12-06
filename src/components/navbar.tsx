@@ -22,7 +22,7 @@ export default function Navbar() {
     <nav className="site-nav">
       <div className="site-nav__inner">
         <Link to="/" className="site-nav__brand" aria-label="Daang Comscie home">
-          <span className="site-nav__brand-mark" aria-hidden="true">&lt;/&gt;</span>
+          <img className="site-nav__brand-icon" src="/icons.png" alt="" aria-hidden="true" />
           <span>daang-comscie</span>
         </Link>
 
