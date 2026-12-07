@@ -1,40 +1,73 @@
 # Daang-Comscie: My Computer Science Journey
 
-Daang-Comscie is a personal portfolio and reflective blog created as part of my final project. It documents my progress as a Bachelor of Science in Computer Science student, from my first programming exercises through university projects, on-the-job training (OJT), and thesis work.
+Daang-Comscie is a personal portfolio and reflective blog documenting my progress as a Bachelor of Science in Computer Science student. It presents my story from freshman programming exercises through university projects, on-the-job training (OJT), and thesis work.
 
-The site presents this journey as a combination of written reflections, a year-by-year timeline, and project photos. It also introduces me, summarizes my experience, and provides ways to get in touch.
+The site combines written reflections, a year-by-year timeline, project media, and an image viewer. It also includes an academic profile and contact page.
 
 ## Website sections
 
-- **Home (`/`)** — Shows blog post summaries and a chronological journey timeline. Posts open in a dialog, and timeline milestones can include image galleries. Gallery thumbnails open in a full-screen image viewer.
-- **About (`/about`)** — Presents my profile, academic background, milestones, and technologies I have worked with.
-- **Contact (`/contact`)** — Displays contact details, social links, and a validated contact form. The form currently demonstrates client-side validation and a simulated success message; it is not connected to an email service or backend.
-- **Navigation and theme** — The shared navigation links the pages and includes a dark-mode toggle. The selected theme is stored in `localStorage`; on first visit, the site checks the operating system's color-scheme preference.
+- **Home (`/`)** — Shows blog summaries and a chronological journey timeline. Full posts open in a modal with themed tabs, inline project images, source-code panels, and a copy action where applicable.
+- **About (`/about`)** — Presents my profile, academic background, milestones, and technologies.
+- **Contact (`/contact`)** — Displays contact details and a validated contact form. The form currently demonstrates client-side validation and a simulated success message; it is not connected to an email service or backend.
+- **Navigation and theme** — Shared navigation links the pages and includes a dark/light theme toggle. The selected theme is stored in `localStorage`.
 
-The home background uses decorative parallax movement for the sun, birds, and clouds, while the mountain shapes remain stationary. The animations respect the browser's reduced-motion preference.
+The home background uses decorative parallax movement and respects the browser's reduced-motion preference.
+
+## Academic journey featured
+
+### Year 1: The "Hello World" Phase
+
+- Java projects created in BlueJ: a calculator, working Login UI, and cashier application.
+- The Eye Chart HTML/CSS project, presented with a copyable source-code panel.
+- Python, Java AWT/frames, C++, CSS, a resume, payroll system, and AISAT website.
+
+### Year 2: Algorithms, Visual Basic, Hardware, and Design
+
+- A Visual Basic **Guess the Number** game using random values, variables, conditions, and user feedback.
+- Operating-system and PHP work with Linux, Debian, Ubuntu, functions, and flowcharts.
+- Hardware assembly and Photoshop projects, including **M5 - ORDENIZA** and **GV - M4 - ORDENIZA**.
+
+### Year 3: Virtualization and the Web
+
+- Internet, IP address, MAC address, and DNS fundamentals.
+- A 3D computer monitor modeled in Blender.
+- A Visual Basic kiosk-order interface using MS Access.
+- VMware operating-system installation practice.
+- Frontend development for a team website.
+
+### Year 4: OJT and Thesis
+
+- 500-hour OJT at Melanars Lending Corporation.
+- RAVEN thesis work on AI-based heritage artifact damage monitoring using computer vision and RF technology.
+- The Modified Waterfall methodology and ISO/IEC 25010:2023 quality characteristics.
+
+The final reflection summarizes the complete learning journey from student to engineer.
 
 ## Project structure
 
 ```text
 src/
 ├── assets/
-│   ├── Images/              # Profile, contact, OJT, and thesis images
-│   └── timelineimages/      # Year 2 project images
+│   ├── logo&iconimages/     # Profile and contact logos
+│   ├── postimages/          # Full-post project and thesis images
+│   ├── viewimages/          # OJT and thesis gallery images
+│   ├── react.svg
+│   └── vite.svg
 ├── components/
 │   └── navbar.tsx           # Shared navigation and theme control
 ├── data/
-│   ├── posts.ts             # Blog post content and metadata
-│   └── viewsection.tsx      # Timeline image galleries and image viewer
+│   ├── posts.ts             # Posts, inline project sections, code panels, and metadata
+│   └── viewsection.tsx      # Timeline galleries and full-screen image viewer
 ├── pages/
-│   ├── home.tsx             # Blog landing page and journey timeline
+│   ├── home.tsx             # Journey timeline, post tabs, and full-post rendering
 │   ├── About.tsx            # Student profile and academic overview
 │   └── Contact.tsx          # Contact information and form
 ├── App.tsx                  # Shared layout and page routes
-├── index.css                # Tailwind directives and global/background styles
+├── index.css                # Tailwind directives and global/custom styles
 └── main.tsx                 # React application entry point
 ```
 
-Blog content and timeline information are maintained in TypeScript files under `src/data/`. Images are stored locally in `src/assets/` and imported by the relevant pages or galleries. The application is a client-side website; it does not currently use a server-side API or database.
+Blog content and timeline information are maintained in [src/data/posts.ts](src/data/posts.ts). Inline and gallery assets are stored in `src/assets/` and imported through the relevant TypeScript modules. The application is client-side and does not currently use a server-side API or database.
 
 ## Tools and technologies
 
@@ -45,7 +78,7 @@ Blog content and timeline information are maintained in TypeScript files under `
 | React Router | Provides client-side navigation between Home, About, and Contact. |
 | Vite | Runs the local development server with hot module replacement and creates production builds. |
 | Tailwind CSS | Provides utility-based responsive styling, including the site's custom brand colors and class-based dark mode. |
-| PostCSS and Autoprefixer | Process Tailwind CSS and add browser-compatible CSS prefixes. |
+| CSS | Provides additional custom modal, gallery, code-panel, and post styles. |
 | ESLint | Checks the code, using the TypeScript, React Hooks, and React Refresh configurations. |
 | npm | Installs project dependencies and runs the development, build, preview, and lint scripts. |
 
@@ -53,7 +86,7 @@ Blog content and timeline information are maintained in TypeScript files under `
 
 The Vite configuration uses `@vitejs/plugin-react` to support React and its development workflow. Vite DevTools are enabled for development/serve mode. ESLint is configured with the React Hooks and React Refresh plugins.
 
-These are project plugins and development tools, not VS Code editor extensions. This repository does not currently include a VS Code extension recommendation file, so it does not specify which editor extensions contributors must install.
+These are project plugins and development tools, not VS Code editor extensions.
 
 ## Run the project locally
 
