@@ -1,8 +1,8 @@
 import { useState } from 'react';
 import type { FormEvent } from 'react';
-import emailLogo from '../assets/Images/EmailLogo.webp';
-import aisatLogo from '../assets/Images/AISATlogo.jpg';
-import locationLogo from '../assets/Images/LocationLogo.jpg';
+import emailLogo from '../assets/logo&iconimages/EmailLogo.webp';
+import aisatLogo from '../assets/logo&iconimages/AISATlogo.jpg';
+import locationLogo from '../assets/logo&iconimages/LocationLogo.jpg';
 
 const contactEmail = 'joevpresjeanor10@gmail.com';
 

@@ -1,7 +1,7 @@
-import systemStructureImage from '../assets/timelineimages/SystemStructure.jpg';
-import guessNumberImage1 from '../assets/timelineimages/guessnum.png';
-import guessNumberImage2 from '../assets/timelineimages/guessnum2.png';
-import eyeChartImage from '../assets/timelineimages/EyeChart.png';
+import systemStructureImage from '../assets/postimages/SystemStructure.jpg';
+import guessNumberImage1 from '../assets/postimages/guessnum.png';
+import guessNumberImage2 from '../assets/postimages/guessnum2.png';
+import eyeChartImage from '../assets/postimages/EyeChart.png';
 
 export interface Post {
   id: string;

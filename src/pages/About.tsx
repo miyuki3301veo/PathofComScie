@@ -1,6 +1,6 @@
 import { useEffect, useRef } from 'react';
 import { Link } from 'react-router-dom';
-import profileImage from '../assets/Images/CSprofile.jpg';
+import profileImage from '../assets/logo&iconimages/CSprofile.jpg';
 
 const journey = [
   {

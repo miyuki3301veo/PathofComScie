@@ -1,16 +1,16 @@
 import { useEffect, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
-import augustImage1 from '../assets/Images/Image_August_1.jpg';
-import augustImage2 from '../assets/Images/Image_August_2.jpg';
-import septemberImage1 from '../assets/Images/Image_September_1.jpg';
-import septemberImage2 from '../assets/Images/Image_September_2.jpg';
-import octoberImage1 from '../assets/Images/Image_October_1.jpg';
-import octoberImage2 from '../assets/Images/Image_October_2.jpg';
-import octoberImage3 from '../assets/Images/Image_October_3.jpg';
-import fourthYearThesis1 from '../assets/Images/4th_year_thesis_1.jpg';
-import fourthYearThesis2 from '../assets/Images/4th_year_thesis_2.jpg';
-import m5Ordeniza from '../assets/timelineimages/M5 - ORDENIZA.jpg';
-import gvM4Ordeniza from '../assets/timelineimages/GV - M4 - ORDENIZA (1).jpg';
+import augustImage1 from '../assets/viewimages/Image_August_1.jpg';
+import augustImage2 from '../assets/viewimages/Image_August_2.jpg';
+import septemberImage1 from '../assets/viewimages/Image_September_1.jpg';
+import septemberImage2 from '../assets/viewimages/Image_September_2.jpg';
+import octoberImage1 from '../assets/viewimages/Image_October_1.jpg';
+import octoberImage2 from '../assets/viewimages/Image_October_2.jpg';
+import octoberImage3 from '../assets/viewimages/Image_October_3.jpg';
+import fourthYearThesis1 from '../assets/viewimages/4th_year_thesis_1.jpg';
+import fourthYearThesis2 from '../assets/viewimages/4th_year_thesis_2.jpg';
+import m5Ordeniza from '../assets/postimages/M5 - ORDENIZA.jpg';
+import gvM4Ordeniza from '../assets/postimages/GV - M4 - ORDENIZA (1).jpg';
 
 export type GalleryId = 'year-2' | 'year-4' | 'ojt-1' | 'ojt-2' | 'ojt-3';
 
