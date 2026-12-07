@@ -1267,6 +1267,13 @@ body {
   object-fit: contain;
 }
 
+.home-post-modal__feature-grid > .home-post-modal__inline-image:only-child {
+  grid-column: 1 / -1;
+  max-width: 28rem;
+  justify-self: center;
+  width: 100%;
+}
+
 .home-post-modal__inline-image {
   margin: 0;
   overflow: hidden;

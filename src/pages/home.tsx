@@ -17,8 +17,8 @@ const journeyTimeline: JourneyMilestone[] = [
   {
     period: '1st Year · 2023–2024',
     title: 'Learning to think in code',
-    detail: 'Started with Python, then explored Java, C++, and CSS through a calculator, resume and payroll programs, and the AISAT website.',
-    highlights: ['Python', 'Java', 'C++', 'First website'],
+    detail: 'Started with Python, then created Java calculator, login, and cashier applications in BlueJ before exploring C++, CSS, and the AISAT website.',
+    highlights: ['Python', 'Java', 'BlueJ', 'C++', 'First website'],
     icon: '</>',
     postId: 'year-1',
   },

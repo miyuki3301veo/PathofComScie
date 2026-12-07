@@ -5,6 +5,9 @@ import eyeChartImage from '../assets/postimages/EyeChart.png';
 import m5Ordeniza from '../assets/postimages/M5 - ORDENIZA.jpg';
 import gvM4Ordeniza from '../assets/postimages/GV - M4 - ORDENIZA (1).jpg';
 import blenderTaskImage from '../assets/postimages/Blendertask.jpg';
+import calculatorTaskImage from '../assets/postimages/Calculator.gif';
+import loginUiImage from '../assets/postimages/loginUI.jpg';
+import cashierTaskImage from '../assets/postimages/Cashierframe.gif';
 
 export interface Post {
   id: string;
@@ -137,9 +140,47 @@ margin-bottom: 10px;
 </body>
 </html>`,
     },
+    inlineSections: [
+      {
+        insertAfter: 'Soon after, I built a calculator. That project was my first real exercise in turning a problem into steps: receive input, perform the right operation, and show a useful result.',
+        title: 'CALCULATOR TASK',
+        images: [
+          {
+            src: calculatorTaskImage,
+            alt: 'Java calculator application created using BlueJ.',
+          },
+        ],
+      },
+      {
+        insertAfter: 'The Login UI let me create a working account screen and handle user credentials through Java event handling.',
+        title: 'LOGIN UI',
+        images: [
+          {
+            src: loginUiImage,
+            alt: 'Java login interface with account fields.',
+          },
+        ],
+      },
+      {
+        insertAfter: 'The cashier program applied the same GUI concepts to a practical sales task, with fields for items, quantities, totals, and purchase calculations.',
+        title: 'CASHIER TASK',
+        images: [
+          {
+            src: cashierTaskImage,
+            alt: 'Java cashier interface created using BlueJ.',
+          },
+        ],
+      },
+    ],
     content: `My first year was a mix of excitement and intimidation. I started with Python, and I still remember the thrill of writing my first "Hello World" program. It felt like magic to make the computer respond to my instructions. Soon after, I built a calculator. That project was my first real exercise in turning a problem into steps: receive input, perform the right operation, and show a useful result.
 
-    Moving to Java introduced a different way of thinking. Learning AWT and frames to build a graphical interface felt like a big leap from writing programs that only used text. I had to consider how someone would interact with the calculator, not just whether the calculation worked. It was an early lesson that a useful program needs both sound logic and a clear interface.
+    Moving to Java introduced a different way of thinking. I used the BlueJ compiler application to create, compile, and test Java programs. Learning AWT components and frames to build graphical interfaces felt like a big leap from writing programs that only used text. I had to consider how someone would interact with each application, not just whether the programming logic worked.
+
+    My Java calculator task included buttons, input fields, and event-handling code for addition, subtraction, multiplication, and division. I practiced storing values, accepting user input, performing calculations, and displaying a clear result in the interface.
+
+    The Login UI was also created using Java and BlueJ. The Login UI let me create a working account screen and handle user credentials through Java event handling.
+
+    I also developed a cashier program using Java. The cashier program applied the same GUI concepts to a practical sales task, with fields for items, quantities, totals, and purchase calculations.
 
     In HTML and CSS, I created an eye chart program that arranged the letters E, Z, L, P, C, F, D, O, and T across several lines using a centered chart layout. The heading elements had different sizes, while flexbox aligned the text and spacing across each line. This project taught me how HTML defines document structure and how CSS controls presentation.
 
