@@ -1,4 +1,6 @@
 import systemStructureImage from '../assets/timelineimages/SystemStructure.jpg';
+import guessNumberImage1 from '../assets/timelineimages/guessnum.png';
+import guessNumberImage2 from '../assets/timelineimages/guessnum2.png';
 
 export interface Post {
   id: string;
@@ -12,6 +14,13 @@ export interface Post {
     src: string;
     title: string;
     alt: string;
+  };
+  contentImages?: {
+    title: string;
+    images: {
+      src: string;
+      alt: string;
+    }[];
   };
 }
 
@@ -35,11 +44,28 @@ export const posts: Post[] = [
   // --- YEAR 2 ---
   {
     id: 'year-2',
-    title: 'Year 2: Algorithms, Hardware, and Design',
+    title: 'Year 2: Algorithms, Visual Basic, Hardware, and Design',
     category: 'Year 2',
     date: '2024 - 2025',
-    excerpt: 'Moving beyond the basics meant tackling Visual Basic, understanding the hardware, and getting creative with Photoshop.',
-    content: `My second year pushed me beyond introductory programming and into the systems around it. In Visual Basic, I practiced using variables and language syntax by creating a number generator and a sample interface. Studying algorithms also helped me understand how arrays organize information and why choosing a clear sequence of steps matters when solving a problem.
+    excerpt: 'Moving beyond the basics meant creating a Guess the Number game in Visual Basic, understanding hardware, and getting creative with Photoshop.',
+    contentImages: {
+      title: 'GUESS THE NUMBER',
+      images: [
+        {
+          src: guessNumberImage1,
+          alt: 'Guess the Number Visual Basic game interface.',
+        },
+        {
+          src: guessNumberImage2,
+          alt: 'Second view of the Guess the Number Visual Basic project.',
+        },
+      ],
+    },
+    content: `My second year pushed me beyond introductory programming and into the systems around it. One of my main Visual Basic tasks was creating a "Guess the Number" game. The program generated a random number and required the player to enter a guess through a graphical interface.
+
+    Developing the game helped me practice variables, comparisons, and conditional statements. I used feedback to guide the player, such as notifying them when a guess was too high or too low. If the number was correct, the program displayed a success result. This task showed me how a simple interface could use logic, events, random-number generation, and user input to create an interactive application.
+
+    The project also taught me to test different conditions. I had to consider repeated guesses, correct answers, and invalid or out-of-range values. Planning the possible outcomes with flowcharts made it easier to organize the logic before writing it in Visual Basic.
 
     We explored operating systems, and I got hands-on experience with Linux, Debian, and Ubuntu. The terminal was frustrating at first because it was unfamiliar, but repeated practice made it easier to follow commands and understand how an operating system responds. PHP classes added another way to connect logic to implementation: I wrote functions and used flowcharts to plan tasks before coding them.
 

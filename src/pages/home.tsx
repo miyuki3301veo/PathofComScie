@@ -25,7 +25,7 @@ const journeyTimeline: JourneyMilestone[] = [
     period: '2nd Year · 2024–2025',
     title: 'Exploring systems and hardware',
     detail: 'Studied algorithms, Visual Basic, PHP, and Linux, then moved from software into hardware assembly and visual design.',
-    highlights: ['Algorithms', 'Linux', 'Hardware', 'Photoshop'],
+    highlights: ['Algorithms', 'Visual Basic', 'PHP', 'Hardware', 'Photoshop'],
     icon: '▦',
     galleryId: 'year-2',
     postId: 'year-2',
@@ -317,6 +317,16 @@ export default function Home() {
                       src={selectedPost.contentImage.src}
                       alt={selectedPost.contentImage.alt}
                     />
+                  </figure>
+                )}
+                {selectedPost.contentImages && (
+                  <figure className="home-post-modal__feature home-post-modal__feature--gallery">
+                    <h3>{selectedPost.contentImages.title}</h3>
+                    <div className="home-post-modal__feature-grid">
+                      {selectedPost.contentImages.images.map((image) => (
+                        <img key={image.src} src={image.src} alt={image.alt} />
+                      ))}
+                    </div>
                   </figure>
                 )}
                 {selectedPost.content === 'Full content goes here...'
