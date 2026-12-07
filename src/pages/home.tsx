@@ -33,8 +33,8 @@ const journeyTimeline: JourneyMilestone[] = [
   {
     period: '3rd Year · 2025–2026',
     title: 'Connecting the web and its infrastructure',
-    detail: 'Worked with internet fundamentals, Blender, MS Access, VMware, and a team website as a frontend developer.',
-    highlights: ['Networking', 'VMware', 'MS Access', 'Frontend'],
+    detail: 'Worked with internet fundamentals, modeled a 3D monitor in Blender, used MS Access and VMware, and built a team website as a frontend developer.',
+    highlights: ['Networking', 'VMware', 'MS Access', 'Frontend', 'Blender'],
     icon: '⌘',
     postId: 'year-3',
   },

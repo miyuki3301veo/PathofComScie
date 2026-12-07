@@ -4,6 +4,7 @@ import guessNumberImage2 from '../assets/postimages/guessnum2.png';
 import eyeChartImage from '../assets/postimages/EyeChart.png';
 import m5Ordeniza from '../assets/postimages/M5 - ORDENIZA.jpg';
 import gvM4Ordeniza from '../assets/postimages/GV - M4 - ORDENIZA (1).jpg';
+import blenderTaskImage from '../assets/postimages/Blendertask.jpg';
 
 export interface Post {
   id: string;
@@ -210,10 +211,19 @@ margin-bottom: 10px;
     title: 'Year 3: Virtualization and the Web',
     category: 'Year 3',
     date: '2025 - 2026',
-    excerpt: 'From building 3D monitors in Blender to developing a kiosk interface and installing Windows in VMware, this year was packed with technical exploration.',
+    excerpt: 'From modeling a 3D monitor in Blender to developing a kiosk interface and installing Windows in VMware, this year was packed with technical exploration.',
+    contentImage: {
+      src: blenderTaskImage,
+      title: 'BLENDER PROJECT',
+      alt: '3D model of a computer monitor created in Blender.',
+    },
     content: `In Year 3, I started connecting computer science concepts to complete systems. We studied the history of the internet, IP addresses, MAC addresses, and DNS. These topics helped me understand that websites depend on networks and services working together, not just the code visible in a browser.
 
-    I also explored 3D modeling in Blender and created a 3D model of a computer monitor. Thinking about the object's shape and structure was very different from programming, and it challenged me to work visually. In another project, we built a kiosk-order interface using Visual Basic in MS Access. Connecting an interface with a database gave me a practical example of how information can move through an application.
+    One of my projects was creating a 3D model of a computer monitor using the Blender application. I built the basic model by shaping the monitor frame and stand, then refined the proportions and details to make the object look more realistic. The task helped me understand 3D modeling concepts such as objects, geometry, dimensions, and camera perspective.
+
+    Working in Blender challenged me to think visually instead of only through code. I had to consider the monitor's size, shape, positioning, and surface appearance. Adjusting the model and previewing it from different angles showed me how a 3D object is constructed and presented in a scene.
+
+    In another project, we built a kiosk-order interface using Visual Basic in MS Access. Connecting an interface with a database gave me a practical example of how information can move through an application.
 
     Virtualization and web development shaped the second semester. I practiced installing operating systems in VMware Workstation and made a tutorial about the process. Preparing the tutorial made me revisit each step and explain it clearly, which showed me that understanding a task also means being able to communicate it.
 
