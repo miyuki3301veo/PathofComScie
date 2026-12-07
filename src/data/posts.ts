@@ -1,6 +1,7 @@
 import systemStructureImage from '../assets/timelineimages/SystemStructure.jpg';
 import guessNumberImage1 from '../assets/timelineimages/guessnum.png';
 import guessNumberImage2 from '../assets/timelineimages/guessnum2.png';
+import eyeChartImage from '../assets/timelineimages/EyeChart.png';
 
 export interface Post {
   id: string;
@@ -22,6 +23,10 @@ export interface Post {
       alt: string;
     }[];
   };
+  codePanel?: {
+    title: string;
+    code: string;
+  };
 }
 
 export const posts: Post[] = [
@@ -31,14 +36,106 @@ export const posts: Post[] = [
     title: 'Year 1: The "Hello World" Phase',
     category: 'Year 1',
     date: '2023 - 2024',
-    excerpt: 'From printing my first words to building a functional calculator, my freshman year was all about breaking the ice with code.',
+    excerpt: 'From my first "Hello World" to calculators and an HTML Eye Chart, my freshman year was about turning ideas into working programs.',
+    contentImage: {
+      src: eyeChartImage,
+      title: 'EYE CHART',
+      alt: 'HTML medical eye chart project.',
+    },
+    codePanel: {
+      title: 'Eye Chart Program',
+      code: `<!DOCTYPE html>
+<html lang="en">
+<head>
+<h1>Ordeniza Joevpres Jeanor B.</h1>
+<br>
+<h2>BC2DB</h2>
+<br>
+<h3>EYE CHART</h3>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Medical Eye Chart</title>
+<style>
+body {
+font-family: Arial, sans-serif;
+text-align: center;
+}
+.chart {
+margin: 20px auto;
+width: 80%;
+}
+h1, h2, h3 {
+margin: 0;
+}
+.line {
+display: flex;
+justify-content: space-between;
+margin-bottom: 10px;
+}
+</style>
+</head>
+<body>
+
+<div class="chart">
+<div class="line">
+<h1></h1>
+<h1></h1>
+<h1>E</h1>
+<h1></h1>
+<h1></h1>
+</div>
+<div class="line">
+<h1></h1>
+<h1></h1>
+<h1></h1>
+<h1></h1>
+<h1>Z</h1>
+<h1>L</h1>
+<h1>P</h1>
+<h1></h1>
+<h1></h1>
+<h1></h1>
+<h1></h1>
+</div>
+<div class="line">
+<h2></h2>
+<h2></h2>
+<h2></h2>
+<h2>C</h2>
+<h2>F</h2>
+<h2>D</h2>
+<h2>E</h2>
+<h2></h2>
+<h2></h2>
+<h2></h2>
+</div>
+<div class="line">
+<h3></h3>
+<h3></h3>
+<h3>F</h3>
+<h3>D</h3>
+<h3>O</h3>
+<h3>P</h3>
+<h3>T</h3>
+<h3>E</h3>
+<h3></h3>
+<h3></h3>
+</div>
+</div>
+</body>
+</html>`,
+    },
     content: `My first year was a mix of excitement and intimidation. I started with Python, and I still remember the thrill of writing my first "Hello World" program. It felt like magic to make the computer respond to my instructions. Soon after, I built a calculator. That project was my first real exercise in turning a problem into steps: receive input, perform the right operation, and show a useful result.
 
     Moving to Java introduced a different way of thinking. Learning AWT and frames to build a graphical interface felt like a big leap from writing programs that only used text. I had to consider how someone would interact with the calculator, not just whether the calculation worked. It was an early lesson that a useful program needs both sound logic and a clear interface.
 
-    In the second semester, I worked with C++ and CSS. I created a resume program and a payroll system that calculated employee time and activity, then helped create a website for our school, AISAT. The payroll project connected programming logic to a practical task, while the website gave me a first look at combining structure and visual design.
+    In HTML and CSS, I created an eye chart program that arranged the letters E, Z, L, P, C, F, D, O, and T across several lines using a centered chart layout. The heading elements had different sizes, while flexbox aligned the text and spacing across each line. This project taught me how HTML defines document structure and how CSS controls presentation.
 
-    Switching between Python, Java, and C++ was challenging because each language required me to adjust how I expressed a solution. I learned to be patient with unfamiliar syntax and to break a larger task into smaller steps. Year 1 gave me the confidence to keep experimenting, even when I did not know the answer right away.`
+    The eye chart helped me understand that web development is not limited to adding text to a page. It also requires planning the page structure, selecting suitable elements, arranging content, and adjusting spacing and typography. I practiced organizing the layout, checking how the browser rendered it, and refining the HTML and CSS until it matched the intended design.
+
+    In the second semester, I also worked with C++ and CSS. I created a resume program and a payroll system that calculated employee time and activity, then helped create a website for our school, AISAT. The payroll project connected programming logic to a practical task, while the website gave me a first look at combining structure and visual design.
+
+    Switching between Python, Java, C++, HTML, and CSS was challenging because each language required me to adjust how I expressed a solution. I learned to be patient with unfamiliar syntax and to break a larger task into smaller steps. Year 1 gave me the confidence to keep experimenting, even when I did not know the answer right away.`
   },
 
   // --- YEAR 2 ---

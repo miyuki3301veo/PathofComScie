@@ -86,9 +86,19 @@ const journeyTimeline: JourneyMilestone[] = [
 
 export default function Home() {
   const [selectedPostId, setSelectedPostId] = useState<string | null>(null);
+  const [codeCopyStatus, setCodeCopyStatus] = useState<'idle' | 'copied' | 'error'>('idle');
   const backgroundRef = useRef<HTMLDivElement>(null);
   const closeButtonRef = useRef<HTMLButtonElement>(null);
   const selectedPost = posts.find((post) => post.id === selectedPostId);
+
+  const handleCopyCode = async (code: string) => {
+    try {
+      await navigator.clipboard.writeText(code);
+      setCodeCopyStatus('copied');
+    } catch {
+      setCodeCopyStatus('error');
+    }
+  };
 
   useEffect(() => {
     const background = backgroundRef.current;
@@ -144,6 +154,7 @@ export default function Home() {
   useEffect(() => {
     if (!selectedPost) return;
 
+    setCodeCopyStatus('idle');
     closeButtonRef.current?.focus();
     const handleKeyDown = (event: KeyboardEvent) => {
       if (event.key === 'Escape') setSelectedPostId(null);
@@ -328,6 +339,24 @@ export default function Home() {
                       ))}
                     </div>
                   </figure>
+                )}
+                {selectedPost.codePanel && (
+                  <section className="home-post-code" aria-label={selectedPost.codePanel.title}>
+                    <div className="home-post-code__header">
+                      <h3>{selectedPost.codePanel.title}</h3>
+                      <button
+                        type="button"
+                        onClick={() => handleCopyCode(selectedPost.codePanel!.code)}
+                      >
+                        {codeCopyStatus === 'copied' ? 'Copied' : 'Copy'}
+                      </button>
+                    </div>
+                    <pre><code>{selectedPost.codePanel.code}</code></pre>
+                    <p className="home-post-code__status" aria-live="polite">
+                      {codeCopyStatus === 'copied' && 'Program copied to clipboard.'}
+                      {codeCopyStatus === 'error' && 'Could not copy. Please select and copy the code manually.'}
+                    </p>
+                  </section>
                 )}
                 {selectedPost.content === 'Full content goes here...'
                   ? selectedPost.excerpt

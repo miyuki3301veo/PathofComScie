@@ -1267,6 +1267,65 @@ body {
   object-fit: contain;
 }
 
+.home-post-code {
+  margin: 0 0 1.5rem;
+  overflow: hidden;
+  border: 1px solid rgb(148 163 184 / 30%);
+  border-radius: 0.75rem;
+  background: #0f172a;
+  text-align: left;
+  white-space: normal;
+}
+
+.home-post-code__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.75rem 1rem;
+  border-bottom: 1px solid rgb(148 163 184 / 20%);
+  background: #1e293b;
+}
+
+.home-post-code__header h3 {
+  margin: 0;
+  color: #f8fafc;
+  font-size: 0.95rem;
+}
+
+.home-post-code__header button {
+  min-width: 4.5rem;
+  border: 1px solid rgb(94 234 212 / 45%);
+  border-radius: 999px;
+  background: rgb(45 212 191 / 14%);
+  padding: 0.45rem 0.75rem;
+  color: #99f6e4;
+  cursor: pointer;
+  font: inherit;
+  font-size: 0.8rem;
+  font-weight: 700;
+}
+
+.home-post-code pre {
+  max-height: 20rem;
+  overflow: auto;
+  margin: 0;
+  padding: 1rem;
+  color: #dbeafe;
+  font-size: 0.78rem;
+  line-height: 1.55;
+  white-space: pre;
+}
+
+.home-post-code__status {
+  min-height: 1.25rem;
+  margin: 0;
+  padding: 0.25rem 1rem 0.75rem;
+  color: #99f6e4;
+  font-size: 0.78rem;
+  text-align: right;
+}
+
 @media (max-width: 640px) {
   .home-post-modal__feature-grid {
     grid-template-columns: 1fr;
