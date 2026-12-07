@@ -18,16 +18,20 @@ export default function Navbar() {
     setIsDarkMode(nextTheme);
   };
 
+  const scrollToTop = () => {
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  };
+
   return (
     <nav className="site-nav">
       <div className="site-nav__inner">
-        <Link to="/" className="site-nav__brand" aria-label="Daang Comscie home">
+        <Link to="/" className="site-nav__brand" aria-label="Daang Comscie home" onClick={scrollToTop}>
           <img className="site-nav__brand-icon" src="/icons.png" alt="" aria-hidden="true" />
           <span>daang-comscie</span>
         </Link>
 
         <div className="site-nav__links">
-          <Link to="/" className="site-nav__link">Home</Link>
+          <Link to="/" className="site-nav__link" onClick={scrollToTop}>Home</Link>
           <Link to="/about" className="site-nav__link">About</Link>
           <Link to="/contact" className="site-nav__link">Contact</Link>
           <span className="site-nav__divider" aria-hidden="true" />
