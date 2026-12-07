@@ -9,10 +9,7 @@ import octoberImage2 from '../assets/viewimages/Image_October_2.jpg';
 import octoberImage3 from '../assets/viewimages/Image_October_3.jpg';
 import fourthYearThesis1 from '../assets/viewimages/4th_year_thesis_1.jpg';
 import fourthYearThesis2 from '../assets/viewimages/4th_year_thesis_2.jpg';
-import m5Ordeniza from '../assets/postimages/M5 - ORDENIZA.jpg';
-import gvM4Ordeniza from '../assets/postimages/GV - M4 - ORDENIZA (1).jpg';
-
-export type GalleryId = 'year-2' | 'year-4' | 'ojt-1' | 'ojt-2' | 'ojt-3';
+export type GalleryId = 'year-4' | 'ojt-1' | 'ojt-2' | 'ojt-3';
 
 type GalleryImage = {
   src: string;
@@ -27,22 +24,6 @@ type Gallery = {
 };
 
 const galleries: Record<GalleryId, Gallery> = {
-  'year-2': {
-    title: 'Year 2 · 2024',
-    modalHeading: 'Photoshop Projects',
-    images: [
-      {
-        src: m5Ordeniza,
-        alt: 'Double-exposure portrait with a forest landscape overlay.',
-        caption: 'M5 - ORDENIZA',
-      },
-      {
-        src: gvM4Ordeniza,
-        alt: 'Black-and-white typographic poster about talent and persistence.',
-        caption: 'GV - M4 - ORDENIZA',
-      },
-    ],
-  },
   'year-4': {
     title: 'Year 4 · OJT & Thesis',
     images: [

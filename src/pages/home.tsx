@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
-import { posts } from '../data/posts';
+import type { ReactNode } from 'react';
+import { posts, type Post } from '../data/posts';
 import ViewSection, { type GalleryId } from '../data/viewsection';
 
 type JourneyMilestone = {
@@ -27,7 +28,6 @@ const journeyTimeline: JourneyMilestone[] = [
     detail: 'Studied algorithms, Visual Basic, PHP, and Linux, then moved from software into hardware assembly and visual design.',
     highlights: ['Algorithms', 'Visual Basic', 'PHP', 'Hardware', 'Photoshop'],
     icon: '▦',
-    galleryId: 'year-2',
     postId: 'year-2',
   },
   {
@@ -163,6 +163,44 @@ export default function Home() {
     window.addEventListener('keydown', handleKeyDown);
     return () => window.removeEventListener('keydown', handleKeyDown);
   }, [selectedPost]);
+
+  const renderPostContent = (post: Post) => {
+    const content = post.content === 'Full content goes here...'
+      ? post.excerpt
+      : post.content;
+
+    if (!post.inlineSections?.length) {
+      return content;
+    }
+
+    let remainingContent = content;
+    const result: ReactNode[] = [];
+
+    post.inlineSections.forEach((section, sectionIndex) => {
+      const insertionIndex = remainingContent.indexOf(section.insertAfter);
+      if (insertionIndex === -1) return;
+
+      const afterAnchor = insertionIndex + section.insertAfter.length;
+      result.push(remainingContent.slice(0, afterAnchor));
+      result.push(
+        <figure key={`inline-section-${sectionIndex}`} className="home-post-modal__feature home-post-modal__feature--gallery">
+          <h3>{section.title}</h3>
+          <div className="home-post-modal__feature-grid">
+            {section.images.map((image) => (
+              <figure key={image.src} className="home-post-modal__inline-image">
+                <img src={image.src} alt={image.alt} />
+                {image.caption && <figcaption>{image.caption}</figcaption>}
+              </figure>
+            ))}
+          </div>
+        </figure>,
+      );
+      remainingContent = remainingContent.slice(afterAnchor);
+    });
+
+    result.push(remainingContent);
+    return result;
+  };
 
   return (
     <div className="home-page relative">
@@ -358,9 +396,7 @@ export default function Home() {
                     </p>
                   </section>
                 )}
-                {selectedPost.content === 'Full content goes here...'
-                  ? selectedPost.excerpt
-                  : selectedPost.content}
+                {renderPostContent(selectedPost)}
               </div>
             </section>
           </div>

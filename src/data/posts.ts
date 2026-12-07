@@ -2,6 +2,8 @@ import systemStructureImage from '../assets/postimages/SystemStructure.jpg';
 import guessNumberImage1 from '../assets/postimages/guessnum.png';
 import guessNumberImage2 from '../assets/postimages/guessnum2.png';
 import eyeChartImage from '../assets/postimages/EyeChart.png';
+import m5Ordeniza from '../assets/postimages/M5 - ORDENIZA.jpg';
+import gvM4Ordeniza from '../assets/postimages/GV - M4 - ORDENIZA (1).jpg';
 
 export interface Post {
   id: string;
@@ -27,6 +29,15 @@ export interface Post {
     title: string;
     code: string;
   };
+  inlineSections?: {
+    insertAfter: string;
+    title: string;
+    images: {
+      src: string;
+      alt: string;
+      caption?: string;
+    }[];
+  }[];
 }
 
 export const posts: Post[] = [
@@ -158,6 +169,24 @@ margin-bottom: 10px;
         },
       ],
     },
+    inlineSections: [
+      {
+        insertAfter: 'The second semester shifted from software toward hardware. We studied computer history and assembled hardware configurations. Building a prototype motherboard from parts made the components less abstract and helped me appreciate the physical systems that support the software I write.',
+        title: 'PHOTOSHOP PROJECTS',
+        images: [
+          {
+            src: m5Ordeniza,
+            alt: 'Double-exposure portrait with a forest landscape overlay.',
+            caption: 'M5 - ORDENIZA',
+          },
+          {
+            src: gvM4Ordeniza,
+            alt: 'Black-and-white typographic poster about talent and persistence.',
+            caption: 'GV - M4 - ORDENIZA',
+          },
+        ],
+      },
+    ],
     content: `My second year pushed me beyond introductory programming and into the systems around it. One of my main Visual Basic tasks was creating a "Guess the Number" game. The program generated a random number and required the player to enter a guess through a graphical interface.
 
     Developing the game helped me practice variables, comparisons, and conditional statements. I used feedback to guide the player, such as notifying them when a guess was too high or too low. If the number was correct, the program displayed a success result. This task showed me how a simple interface could use logic, events, random-number generation, and user input to create an interactive application.
@@ -168,7 +197,11 @@ margin-bottom: 10px;
 
     The second semester shifted from software toward hardware. We studied computer history and assembled hardware configurations. Building a prototype motherboard from parts made the components less abstract and helped me appreciate the physical systems that support the software I write.
 
-    Photoshop and design assignments rounded out the year. Creating advertisements and images showed me that presentation affects how people understand a project. My main lesson from Year 2 was that computing is not only about writing code: algorithms, operating systems, hardware, and visual design all shape the final experience.`
+    Photoshop assignments introduced me to digital composition and visual storytelling. For M5 - ORDENIZA, I created a double-exposure-style portrait by combining a human portrait with a forest landscape. I used masking and layer blending to merge the two images while keeping the subject clear.
+
+    For GV - M4 - ORDENIZA, I designed a black-and-white typographic poster. The project focused on arranging text, contrast, visual balance, and a strong message about talent and persistence. Creating both projects showed me how editing tools, image layers, typography, and composition can communicate an idea without code.
+
+    These Photoshop and design assignments rounded out the year. They showed me that presentation affects how people understand a project and how visual choices can strengthen a message. My main lesson from Year 2 was that computing is not only about writing code: algorithms, operating systems, hardware, and visual design all shape the final experience.`
   },
 
   // --- YEAR 3 ---
