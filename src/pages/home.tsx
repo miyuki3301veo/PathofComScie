@@ -310,6 +310,15 @@ export default function Home() {
                 aria-labelledby={`tab-${selectedPost.id}`}
                 className="home-post-modal__content"
               >
+                {selectedPost.contentImage && (
+                  <figure className="home-post-modal__feature">
+                    <h3>{selectedPost.contentImage.title}</h3>
+                    <img
+                      src={selectedPost.contentImage.src}
+                      alt={selectedPost.contentImage.alt}
+                    />
+                  </figure>
+                )}
                 {selectedPost.content === 'Full content goes here...'
                   ? selectedPost.excerpt
                   : selectedPost.content}

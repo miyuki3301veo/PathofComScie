@@ -1232,8 +1232,40 @@ body {
   white-space: pre-line;
 }
 
+.home-post-modal__feature {
+  margin: 0 0 1.5rem;
+  text-align: center;
+}
+
+.home-post-modal__feature h3 {
+  margin: 0 0 0.75rem;
+  color: #0f172a;
+  font-size: clamp(1.1rem, 3vw, 1.35rem);
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.home-post-modal__feature img {
+  width: 100%;
+  max-height: 24rem;
+  object-fit: contain;
+  border: 1px solid rgb(148 163 184 / 25%);
+  border-radius: 0.75rem;
+  background: #f8fafc;
+}
+
 .dark .home-post-modal__content {
   color: #cbd5e1;
+}
+
+.dark .home-post-modal__feature h3 {
+  color: #f8fafc;
+}
+
+.dark .home-post-modal__feature img {
+  border-color: rgb(148 163 184 / 35%);
+  background: #1e293b;
 }
 
 @media (max-width: 767px) {

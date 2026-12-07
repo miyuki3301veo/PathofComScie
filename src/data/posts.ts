@@ -1,3 +1,5 @@
+import systemStructureImage from '../assets/timelineimages/SystemStructure.jpg';
+
 export interface Post {
   id: string;
   title: string;
@@ -6,6 +8,11 @@ export interface Post {
   date: string;
   excerpt: string;
   content: string;
+  contentImage?: {
+    src: string;
+    title: string;
+    alt: string;
+  };
 }
 
 export const posts: Post[] = [
@@ -63,12 +70,29 @@ export const posts: Post[] = [
     title: 'Year 4: OJT & Thesis',
     category: 'Year 4',
     date: '2026 - 2027',
-    excerpt: 'Embarking on my On-the-Job Training while facing real-world challenges, and culminating in my thesis project.',
-    content: `My fourth year brought together a 500-hour On-the-Job Training at Melanars Lending Corporation (MLC) and my thesis project. MLC is a micro-lending corporation undergoing a digital transformation into the IT industry. The placement gave me a chance to apply classroom learning in a professional setting and understand the business context behind the systems I was working with.
+    excerpt: 'Completing my 500-hour OJT while developing RAVEN, an AI-based prototype for heritage artifact damage monitoring.',
+    contentImage: {
+      src: systemStructureImage,
+      title: 'SYSTEM STRUCTURE',
+      alt: 'RAVEN system architecture showing the data acquisition, edge processing, storage, and monitoring layers.',
+    },
+    content: `My fourth year combined a 500-hour On-the-Job Training at Melanars Lending Corporation (MLC) with the development of my research thesis. MLC is a micro-lending corporation undergoing a digital transformation, giving me practical experience in a real professional environment where technical work must also account for business processes, responsibility, and system reliability.
 
-    Alongside my OJT, I worked on my thesis, "Development of an AI-Based Prototype for Heritage Artifact Damage Progression Monitoring Using Computer Vision & RF Technology." This IoT-based project brought computer vision and RF technology into my final-year work. It asked me to keep learning unfamiliar topics while connecting research, software, and a practical monitoring goal.
+    My thesis is titled "Development of an AI-Based Prototype for Heritage Artifact Damage Progression Monitoring Using Computer Vision & RF Technology." The system is called RAVEN and was designed to support the registration, identification, monitoring, and reporting of damage on ceramic, wood, metallic, and nacre artifacts.
 
-    Balancing the placement with thesis work made this year a demanding transition from coursework to professional practice. Both experiences reminded me that progress depends on patience, curiosity, and being willing to learn the context before deciding how to contribute.`
+    RAVEN follows a four-layer system architecture. The data acquisition layer uses a camera module and an RF module mounted on a tripod to capture synchronized surface images and internal-condition readings. The edge processing layer uses a Raspberry Pi 4/5 with 8 GB RAM to run the trained AI model and analyze the data locally. The storage layer maintains baseline images, timestamps, sensor readings, damage observations, and progression records. The monitoring and reporting layer compares later captures with the registered baseline and presents the results through an app-based interface.
+
+    The system provides artifact registration and baseline capture, computer vision-based surface damage detection, RF-based internal-condition sensing, damage progression recording and comparison, and monitoring data management. Surface damage is classified according to the material: ceramics and wood may show cracks, scratches, discoloration, or material loss; metals may show corrosion, tarnishing, pitting, oxidation, or staining; and nacre artifacts may show delamination, iridescence loss, cracking, or flaking.
+
+    The prototype uses a lightweight MobileNet-based or anomaly-detection model converted to TensorFlow Lite for on-device inference. OpenCV and TensorFlow Lite support image processing on the Raspberry Pi, while RF data is evaluated using features such as RSSI variance and phase shift. If the RF response is inconclusive on a particular material, RF remains a secondary sensing channel because the computer-vision pipeline remains the primary damage-detection method.
+
+    The development process follows a Modified Waterfall Development Methodology with controlled feedback loops. Requirements analysis, system and hardware-software design, implementation and prototype construction, testing and refinement, and deployment are completed in sequence. The project also uses two formal verification checkpoints: a mid-project gate at the end of Week 2 and an end-to-end system verification during the final days of Week 4.
+
+    RAVEN is evaluated using applicable ISO/IEC 25010:2023 quality characteristics, including Functional Suitability, Performance Efficiency, Compatibility, Interaction Capability, Reliability, Security, Maintainability, Flexibility, and Safety. The evaluation process uses a customized questionnaire completed by respondents with expertise in heritage conservation, AI, damage assessment, RF technology, or edge computing.
+
+    Security and integrity are important parts of the thesis. RAVEN flags a capture that differs significantly from the locked baseline as a possible tampering or theft anomaly, while access to artifact records and monitoring logs is limited to authorized users. All artificial aging tests are performed on test specimens rather than genuine heritage objects.
+
+    Balancing 500 hours of OJT with thesis development made this year a demanding transition from coursework to professional practice. Through RAVEN, I learned to connect research requirements with hardware integration, edge AI, software design, data management, testing, and documentation. Both experiences strengthened my patience, communication, problem-solving, and confidence in contributing to a complete system.`
   },
 
   // --- OJT POSTS ---
