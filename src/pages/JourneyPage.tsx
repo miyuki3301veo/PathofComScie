@@ -33,8 +33,17 @@ export default function JourneyPage() {
   return (
     <div className="home-page relative">
       <div className="home-content relative z-10 mx-auto max-w-6xl px-5 pb-24 pt-16 sm:px-8 sm:pt-20">
-        <JourneyTimeline activePostId={post.id} />
-        <JourneyStory post={post} />
+        <p id="journey-intro" className="home-section-kicker text-center">Journey chapter: {post.category}</p>
+        <JourneyTimeline key={post.id} activePostId={post.id} />
+        <article className="home-post-modal journey-story" aria-labelledby="journey-story-title">
+          <header className="home-post-modal__header">
+            <div>
+              <span className="home-section-kicker">{post.category} · {post.date}</span>
+              <h2 id="journey-story-title">{post.title}</h2>
+            </div>
+          </header>
+          <JourneyStory post={post} />
+        </article>
       </div>
     </div>
   );

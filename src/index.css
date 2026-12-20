@@ -989,18 +989,19 @@ body {
 .home-timeline__list {
   position: relative;
   display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-  column-gap: 5rem;
-  row-gap: 1.2rem;
+  grid-template-columns: minmax(0, 1fr);
+  row-gap: 1.8rem;
+  max-width: 52rem;
   margin: 0;
-  padding: 0;
+  padding: 1.5rem 0 0;
   list-style: none;
+  margin-inline: auto;
 }
 
 .home-timeline__list::before {
   position: absolute;
-  top: 1.2rem;
-  bottom: 1.2rem;
+  top: 0;
+  bottom: 0;
   left: 50%;
   width: 1px;
   background: linear-gradient(to bottom, transparent, rgb(45 212 191 / 55%) 8%, rgb(45 212 191 / 30%) 92%, transparent);
@@ -1010,19 +1011,13 @@ body {
 .home-timeline__item {
   position: relative;
   min-width: 0;
-}
-
-.home-timeline__item--left {
-  grid-column: 1;
-}
-
-.home-timeline__item--right {
-  grid-column: 2;
+  padding-top: 1rem;
 }
 
 .home-timeline__node {
   position: absolute;
-  top: 1.4rem;
+  top: 0;
+  left: 50%;
   z-index: 1;
   width: 0.8rem;
   height: 0.8rem;
@@ -1030,18 +1025,11 @@ body {
   border-radius: 50%;
   background: #f8fafc;
   box-shadow: 0 0 0 5px rgb(20 184 166 / 10%), 0 0 18px rgb(45 212 191 / 38%);
+  transform: translateX(-50%);
 }
 
 .dark .home-timeline__node {
   background: #0a1020;
-}
-
-.home-timeline__item--left .home-timeline__node {
-  right: -2.9rem;
-}
-
-.home-timeline__item--right .home-timeline__node {
-  left: -2.9rem;
 }
 
 .home-milestone-card {
@@ -1182,6 +1170,104 @@ body {
 .about-journey__intro {
   margin-top: 1.5rem;
   color: var(--home-muted);
+}
+
+.journey-stepper {
+  position: fixed;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  z-index: 50;
+  padding: 0.5rem 1rem max(0.5rem, env(safe-area-inset-bottom));
+  border-top: 1px solid rgb(148 163 184 / 25%);
+  background: rgb(15 31 51 / 94%);
+  box-shadow: 0 -12px 32px rgb(2 8 23 / 18%);
+  backdrop-filter: blur(16px);
+}
+
+.journey-stepper__list {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  width: min(100%, 56rem);
+  margin: 0 auto;
+  padding: 0;
+  list-style: none;
+}
+
+.journey-stepper__list::before {
+  position: absolute;
+  top: 0.83rem;
+  right: 7.15%;
+  left: 7.15%;
+  height: 2px;
+  background: #33475e;
+  content: '';
+}
+
+.journey-stepper__progress {
+  position: absolute;
+  top: 0.83rem;
+  left: 7.15%;
+  z-index: 1;
+  height: 2px;
+  background: #22d3ee;
+  transition: width 240ms ease;
+}
+
+.journey-stepper__button {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  justify-items: center;
+  gap: 0.22rem;
+  width: 100%;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: #a9bacd;
+  cursor: pointer;
+  font: inherit;
+}
+
+.journey-stepper__button:focus-visible {
+  outline: 2px solid #67e8f9;
+  outline-offset: 3px;
+  border-radius: 0.4rem;
+}
+
+.journey-stepper__number {
+  display: grid;
+  width: 1.55rem;
+  height: 1.55rem;
+  place-items: center;
+  border: 2px solid #48627e;
+  border-radius: 50%;
+  background: #0f1f33;
+  color: #a9bacd;
+  font-size: 0.65rem;
+  font-weight: 750;
+  transition: background-color 180ms ease, border-color 180ms ease, color 180ms ease;
+}
+
+.journey-stepper__label {
+  overflow: hidden;
+  max-width: 100%;
+  font-size: 0.66rem;
+  font-weight: 650;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.journey-stepper__button[aria-current='step'] {
+  color: #bae6fd;
+}
+
+.journey-stepper__button[aria-current='step'] .journey-stepper__number {
+  border-color: #67e8f9;
+  background: #0e7490;
+  color: #fff;
+  box-shadow: 0 0 0 4px rgb(34 211 238 / 12%), 0 0 18px rgb(34 211 238 / 35%);
 }
 
 .dark .home-post-modal {
@@ -1444,26 +1530,13 @@ body {
     margin-top: 0.6rem;
   }
 
-  .home-timeline__list {
-    grid-template-columns: minmax(0, 1fr);
-    gap: 1rem;
-    padding-left: 1.35rem;
+  .journey-stepper {
+    padding-right: 0.45rem;
+    padding-left: 0.45rem;
   }
 
-  .home-timeline__list::before {
-    left: 0.4rem;
-  }
-
-  .home-timeline__item--left,
-  .home-timeline__item--right {
-    grid-column: 1;
-  }
-
-  .home-timeline__item--left .home-timeline__node,
-  .home-timeline__item--right .home-timeline__node {
-    left: -0.95rem;
-    right: auto;
-    transform: translateX(-50%);
+  .journey-stepper__label {
+    font-size: 0.57rem;
   }
 }
 

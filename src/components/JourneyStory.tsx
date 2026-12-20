@@ -48,48 +48,39 @@ export default function JourneyStory({ post }: { post: Post }) {
   };
 
   return (
-    <article className="home-post-modal journey-story" aria-labelledby="journey-story-title">
-      <header className="home-post-modal__header">
-        <div>
-          <span className="home-section-kicker">{post.category} · {post.date}</span>
-          <h2 id="journey-story-title">{post.title}</h2>
-        </div>
-      </header>
-
-      <div className="home-post-modal__content">
-        {post.contentImage && (
-          <figure className="home-post-modal__feature">
-            <h3>{post.contentImage.title}</h3>
-            <img src={post.contentImage.src} alt={post.contentImage.alt} />
-          </figure>
-        )}
-        {post.contentImages && (
-          <figure className="home-post-modal__feature home-post-modal__feature--gallery">
-            <h3>{post.contentImages.title}</h3>
-            <div className="home-post-modal__feature-grid">
-              {post.contentImages.images.map((image) => (
-                <img key={image.src} src={image.src} alt={image.alt} />
-              ))}
-            </div>
-          </figure>
-        )}
-        {post.codePanel && (
-          <section className="home-post-code" aria-label={post.codePanel.title}>
-            <div className="home-post-code__header">
-              <h3>{post.codePanel.title}</h3>
-              <button type="button" onClick={() => handleCopyCode(post.codePanel!.code)}>
-                {codeCopyStatus === 'copied' ? 'Copied' : 'Copy'}
-              </button>
-            </div>
-            <pre><code>{post.codePanel.code}</code></pre>
-            <p className="home-post-code__status" aria-live="polite">
-              {codeCopyStatus === 'copied' && 'Program copied to clipboard.'}
-              {codeCopyStatus === 'error' && 'Could not copy. Please select and copy the code manually.'}
-            </p>
-          </section>
-        )}
-        {renderPostContent()}
-      </div>
-    </article>
+    <div className="home-post-modal__content">
+      {post.contentImage && (
+        <figure className="home-post-modal__feature">
+          <h3>{post.contentImage.title}</h3>
+          <img src={post.contentImage.src} alt={post.contentImage.alt} />
+        </figure>
+      )}
+      {post.contentImages && (
+        <figure className="home-post-modal__feature home-post-modal__feature--gallery">
+          <h3>{post.contentImages.title}</h3>
+          <div className="home-post-modal__feature-grid">
+            {post.contentImages.images.map((image) => (
+              <img key={image.src} src={image.src} alt={image.alt} />
+            ))}
+          </div>
+        </figure>
+      )}
+      {post.codePanel && (
+        <section className="home-post-code" aria-label={post.codePanel.title}>
+          <div className="home-post-code__header">
+            <h3>{post.codePanel.title}</h3>
+            <button type="button" onClick={() => handleCopyCode(post.codePanel!.code)}>
+              {codeCopyStatus === 'copied' ? 'Copied' : 'Copy'}
+            </button>
+          </div>
+          <pre><code>{post.codePanel.code}</code></pre>
+          <p className="home-post-code__status" aria-live="polite">
+            {codeCopyStatus === 'copied' && 'Program copied to clipboard.'}
+            {codeCopyStatus === 'error' && 'Could not copy. Please select and copy the code manually.'}
+          </p>
+        </section>
+      )}
+      {renderPostContent()}
+    </div>
   );
 }

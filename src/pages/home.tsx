@@ -72,7 +72,7 @@ export default function Home() {
       </div>
 
       <div className="home-content relative z-10 mx-auto max-w-6xl px-5 pb-24 pt-16 sm:px-8 sm:pt-20">
-        <section className="home-hero mb-20 text-center">
+        <section id="journey-intro" className="home-hero mb-20 text-center scroll-mt-24">
           <p className="home-eyebrow">
             <span className="home-eyebrow__dot" />
             A computer science student’s field notes

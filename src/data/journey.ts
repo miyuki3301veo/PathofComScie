@@ -10,6 +10,30 @@ export type JourneyMilestone = {
   galleryId?: GalleryId;
 };
 
+export type JourneyStepId =
+  | 'intro'
+  | 'year-1'
+  | 'year-2'
+  | 'year-3'
+  | 'year-4'
+  | 'ojt'
+  | 'reflection';
+
+export const journeySteps: { id: JourneyStepId; label: string; targetId: string }[] = [
+  { id: 'intro', label: 'Intro', targetId: 'journey-intro' },
+  { id: 'year-1', label: '1st Yr', targetId: 'journey-year-1' },
+  { id: 'year-2', label: '2nd Yr', targetId: 'journey-year-2' },
+  { id: 'year-3', label: '3rd Yr', targetId: 'journey-year-3' },
+  { id: 'ojt', label: 'OJT', targetId: 'journey-ojt-1' },
+  { id: 'year-4', label: '4th Yr', targetId: 'journey-year-4' },
+  { id: 'reflection', label: 'Reflection', targetId: 'journey-reflection' },
+];
+
+export function getJourneyStepId(postId: string): JourneyStepId {
+  if (postId.startsWith('ojt-')) return 'ojt';
+  return journeySteps.find((step) => step.id === postId)?.id ?? 'intro';
+}
+
 export const journeyTimeline: JourneyMilestone[] = [
   {
     period: '1st Year · 2023–2024',
@@ -34,15 +58,6 @@ export const journeyTimeline: JourneyMilestone[] = [
     highlights: ['Networking', 'VMware', 'MS Access', 'Frontend', 'Blender'],
     icon: '⌘',
     postId: 'year-3',
-  },
-  {
-    period: '4th Year · 2026–2027',
-    title: 'Bringing classroom learning into practice',
-    detail: 'Began a 500-hour OJT at Melanars Lending Corporation while developing a thesis on heritage artifact monitoring.',
-    highlights: ['500-hour OJT', 'Thesis'],
-    icon: '✳',
-    galleryId: 'year-4',
-    postId: 'year-4',
   },
   {
     period: 'OJT Post 1 · August 2026',
@@ -70,6 +85,15 @@ export const journeyTimeline: JourneyMilestone[] = [
     icon: '</>',
     galleryId: 'ojt-3',
     postId: 'ojt-3',
+  },
+  {
+    period: '4th Year · 2026–2027',
+    title: 'Bringing classroom learning into practice',
+    detail: 'Began a 500-hour OJT at Melanars Lending Corporation while developing a thesis on heritage artifact monitoring.',
+    highlights: ['500-hour OJT', 'Thesis'],
+    icon: '✳',
+    galleryId: 'year-4',
+    postId: 'year-4',
   },
   {
     period: 'Final reflection',
