@@ -9,10 +9,10 @@ export default {
     extend: {
       colors: {
         brand: {
-          light: '#e0f2fe',
-          DEFAULT: '#0284c7',
-          dark: '#0f172a', 
-          darker: '#020617',
+          light: '#fce7f3',
+          DEFAULT: '#db2777',
+          dark: '#831843',
+          darker: '#500724',
         }
       }
     },

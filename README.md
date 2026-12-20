@@ -6,8 +6,9 @@ The site combines written reflections, a year-by-year timeline, project media, a
 
 ## Website sections
 
-- **Home (`/`)** — Shows blog summaries and a chronological journey timeline. Full posts open in a modal with themed tabs, inline project images, source-code panels, and a copy action where applicable.
-- **About (`/about`)** — Presents my profile, academic background, milestones, and technologies.
+- **Home (`/`)** — Shows the chronological journey timeline. Select a chapter to open its full story on a dedicated route with inline project images, source-code panels, and a copy action where applicable.
+- **Journey (`/journey/:postId`)** — Displays a full story and highlights its matching chapter in the shared timeline.
+- **About (`/about`)** — Presents my profile, academic background, and technologies, with a link to the canonical journey timeline.
 - **Contact (`/contact`)** — Displays contact details and a validated contact form. The form currently demonstrates client-side validation and a simulated success message; it is not connected to an email service or backend.
 - **Navigation and theme** — Shared navigation links the pages and includes a dark/light theme toggle. The selected theme is stored in `localStorage`.
 
@@ -54,12 +55,16 @@ src/
 │   ├── react.svg
 │   └── vite.svg
 ├── components/
+│   ├── JourneyStory.tsx     # Full story content for journey routes
+│   ├── JourneyTimeline.tsx  # Shared timeline and active-route highlight
 │   └── navbar.tsx           # Shared navigation and theme control
 ├── data/
+│   ├── journey.ts           # Timeline milestones and journey route helper
 │   ├── posts.ts             # Posts, inline project sections, code panels, and metadata
 │   └── viewsection.tsx      # Timeline galleries and full-screen image viewer
 ├── pages/
-│   ├── home.tsx             # Journey timeline, post tabs, and full-post rendering
+│   ├── home.tsx             # Home page and shared timeline
+│   ├── JourneyPage.tsx      # Route-backed story page
 │   ├── About.tsx            # Student profile and academic overview
 │   └── Contact.tsx          # Contact information and form
 ├── App.tsx                  # Shared layout and page routes
@@ -67,7 +72,7 @@ src/
 └── main.tsx                 # React application entry point
 ```
 
-Blog content and timeline information are maintained in [src/data/posts.ts](src/data/posts.ts). Inline and gallery assets are stored in `src/assets/` and imported through the relevant TypeScript modules. The application is client-side and does not currently use a server-side API or database.
+Blog content is maintained in [src/data/posts.ts](src/data/posts.ts), while milestone details and route generation are centralized in [src/data/journey.ts](src/data/journey.ts). Inline and gallery assets are stored in `src/assets/` and imported through the relevant TypeScript modules. The application is client-side and does not currently use a server-side API or database.
 
 ## Tools and technologies
 

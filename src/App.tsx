@@ -3,6 +3,7 @@ import Navbar from './components/navbar';
 import Home from './pages/home';
 import About from './pages/About';
 import Contact from './pages/Contact';
+import JourneyPage from './pages/JourneyPage';
 
 function App() {
   return (
@@ -13,6 +14,7 @@ function App() {
         <main className="relative flex-grow">
           <Routes>
             <Route path="/" element={<Home />} />
+            <Route path="/journey/:postId" element={<JourneyPage />} />
             <Route path="/about" element={<About />} />
             <Route path="/contact" element={<Contact />} />
           </Routes>

@@ -1,25 +1,7 @@
 import { useEffect, useRef } from 'react';
 import { Link } from 'react-router-dom';
 import profileImage from '../assets/logo&iconimages/CSprofile.jpg';
-
-const journey = [
-  {
-    year: '1st Year',
-    detail: 'Python, Java, and C++; calculator, payroll, resume, and AISAT website projects.',
-  },
-  {
-    year: '2nd Year',
-    detail: 'Visual Basic, algorithms, Linux, PHP, hardware assembly, and Photoshop.',
-  },
-  {
-    year: '3rd Year',
-    detail: 'Internet fundamentals, Blender, an MS Access kiosk, VMware, and team web development.',
-  },
-  {
-    year: '4th Year / OJT',
-    detail: 'A 500-hour placement covering business systems, networks, Docker, backend APIs, and my thesis.',
-  },
-];
+import { journeyTimeline } from '../data/journey';
 
 const skills = [
   'HTML',
@@ -186,18 +168,15 @@ export default function About() {
               <p className="about-kicker">The path so far</p>
               <h2 id="about-journey-title">My Journey at a Glance</h2>
             </div>
-            <span className="about-section-count">01 — 04</span>
+            <span className="about-section-count">{journeyTimeline.length} chapters</span>
           </div>
 
-          <ol className="about-journey__list">
-            {journey.map((item) => (
-              <li key={item.year} className="about-journey__item">
-                <span className="about-journey__year">{item.year}</span>
-                <span className="about-journey__node" aria-hidden="true" />
-                <p>{item.detail}</p>
-              </li>
-            ))}
-          </ol>
+          <p className="about-journey__intro">
+            Coursework, projects, and OJT are all collected in one detailed timeline.
+          </p>
+          <Link to="/#journey-timeline" className="about-button about-button--primary">
+            Explore the full timeline <span aria-hidden="true">↗</span>
+          </Link>
         </section>
 
         <section className="about-skills" aria-labelledby="about-skills-title">
